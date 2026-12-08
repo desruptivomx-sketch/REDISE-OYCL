@@ -23,6 +23,7 @@ Cada blog conserva su dirección: `www.yucatanlove.com/titulo-del-blog/`. Así s
 | `datos/sitio.json` | Datos del negocio: dominio, teléfono, dirección, redes |
 | `datos/enlaces-rotos.txt` | Destinos internos que ya no existen; el generador quita esos enlaces |
 | `construir.py` | El generador |
+| `AGENTS.md`, `.agents/skills/` | Reglas para agentes y skills de diseño (dirección, crítica, movimiento, control de calidad) |
 | `DESIGN.md` | Sistema de diseño: colores, tipografía, componentes y decisiones |
 
 ## Generar el sitio en una computadora

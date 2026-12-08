@@ -52,9 +52,9 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Componente | Dónde | Función |
 |---|---|---|
 | Cabecera | Todas | Logotipo y menú. En la portada es transparente sobre la foto hasta bajar |
-| Foto principal | Portada | Foto a pantalla completa con titular y acción principal |
+| Foto principal | Portada | Foto a pantalla completa con titular y acción principal. En móvil la foto va arriba y el texto debajo, sobre arena |
 | Presentación | Portada | Declaración en tipografía grande con dos fotos desplazadas |
-| Índice de haciendas | Portada | Lista numerada; cada nombre abre sus bodas |
+| Índice de haciendas | Portada | Lista con el número de historias; cada nombre abre sus bodas y, con cursor, muestra una foto de esa hacienda |
 | Tira de parejas | Portada | Fotos de bodas reales |
 | Reconocimientos | Portada | Premios en lista tipográfica, sin insignias |
 | Tarjeta de blog | Listados, portada, relacionados | Foto, categoría, título, resumen y fecha |
@@ -96,3 +96,6 @@ Se comprueba a 390 px y a 1440 px. El menú se pliega por debajo de 760 px.
 | 2026-12-08 | Se quitan los enlaces internos rotos al generar | Había 221 en 142 blogs |
 | 2026-12-08 | Tres blogs relacionados al final de cada blog | 373 de 424 blogs no recibían enlaces de otros |
 | 2026-12-08 | Reconocimientos como texto, sin insignias | Evitar ruido visual |
+| 2026-12-08 | Índice de haciendas sin numeración y con foto que cambia al señalar | Los números decoraban; la foto de cada hacienda sí informa |
+| 2026-12-08 | En móvil el titular va debajo de la foto, no encima | El texto tapaba a la pareja y el sobretítulo no se leía |
+| 2026-12-08 | Cabecera y pie alineados al mismo margen que el contenido | Había dos bordes izquierdos distintos en escritorio |

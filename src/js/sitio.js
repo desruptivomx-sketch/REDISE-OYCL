@@ -35,6 +35,37 @@
     window.addEventListener("scroll", fijar, { passive: true });
   }
 
+  /* Índice de haciendas: al señalar un nombre se ve una boda de esa hacienda. Solo con puntero fino. */
+  var indice = document.querySelector("[data-indice]");
+  var marco = document.querySelector("[data-indice-foto]");
+  if (indice && marco && window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
+    var imagen = marco.querySelector("img");
+    var pie = marco.querySelector("figcaption");
+    var actual = null;
+    var mostrar = function (a) {
+      if (a === actual || !a.dataset.foto) return;
+      actual = a;
+      indice.querySelectorAll("a").forEach(function (x) { x.classList.toggle("activa", x === a); });
+      var nueva = new Image();
+      nueva.onload = function () {
+        if (actual !== a) return;
+        imagen.classList.add("cambia");
+        setTimeout(function () {
+          imagen.removeAttribute("srcset");
+          imagen.src = a.dataset.foto;
+          imagen.alt = "A wedding at " + a.querySelector(".nombre").textContent;
+          pie.textContent = a.querySelector(".nombre").textContent;
+          imagen.classList.remove("cambia");
+        }, 180);
+      };
+      nueva.src = a.dataset.foto;
+    };
+    indice.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("mouseenter", function () { mostrar(a); });
+      a.addEventListener("focus", function () { mostrar(a); });
+    });
+  }
+
   var piezas = document.querySelectorAll("[data-aparece]");
   if (!("IntersectionObserver" in window)) {
     piezas.forEach(function (p) { p.classList.add("visto"); });

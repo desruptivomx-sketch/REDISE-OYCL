@@ -10,6 +10,7 @@
   --borde:clamp(20px,5vw,72px);           /* margen lateral de página */
   --aire:clamp(72px,11vw,160px);          /* separación entre secciones */
   --ancho:1320px;
+  --canal:max(var(--borde),calc((100% - var(--ancho)) / 2 + var(--borde)));   /* alinea cabecera y pie con el contenido */
   --suave:cubic-bezier(.22,.61,.36,1);
 }
 
@@ -40,7 +41,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px}
 
 /* ---------- Cabecera ---------- */
-.cabecera{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px var(--borde);background:var(--arena);border-bottom:1px solid var(--linea);transition:background .35s var(--suave),border-color .35s var(--suave)}
+.cabecera{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px var(--canal);background:var(--arena);border-bottom:1px solid var(--linea);transition:background .35s var(--suave),border-color .35s var(--suave)}
 .marca{display:block;width:clamp(170px,19vw,230px);position:relative}
 .marca img{width:100%}
 .marca-clara{position:absolute;inset:0;opacity:0;transition:opacity .35s var(--suave)}
@@ -60,7 +61,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 @media (max-width:760px){
   .menu-boton{display:inline-flex;align-items:center}
-  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--arena);border-bottom:1px solid var(--linea);padding:8px var(--borde) 24px;display:none}
+  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--arena);border-bottom:1px solid var(--linea);padding:8px var(--canal) 24px;display:none}
   .menu.abierto{display:flex}
   .menu a{font-size:19px;font-family:var(--display);letter-spacing:0;padding:16px 0;border-bottom:1px solid var(--linea);color:var(--chocolate)!important}
   .menu .menu-accion{margin-top:20px;justify-content:center;min-height:50px;background:var(--terracota);color:var(--arena)!important;border-color:var(--terracota);font-family:var(--texto);font-size:15px}
@@ -74,9 +75,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero{position:relative;min-height:min(100svh,980px);display:flex;align-items:flex-end;color:var(--arena);overflow:hidden;background:var(--chocolate)}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
 .hero img{object-fit:cover;object-position:50% 62%;animation:acercar 2.4s var(--suave) both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(48,36,32,.5) 0%,rgba(48,36,32,0) 24%,rgba(48,36,32,0) 40%,rgba(48,36,32,.8) 100%),linear-gradient(90deg,rgba(48,36,32,.62) 0%,rgba(48,36,32,.3) 38%,rgba(48,36,32,0) 62%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(48,36,32,.5) 0%,rgba(48,36,32,0) 24%,rgba(48,36,32,0) 40%,rgba(48,36,32,.8) 100%),linear-gradient(90deg,rgba(48,36,32,.74) 0%,rgba(48,36,32,.42) 34%,rgba(48,36,32,0) 60%)}
 .hero-texto{position:relative;z-index:1;width:100%;max-width:var(--ancho);margin:0 auto;padding:140px var(--borde) clamp(40px,7vw,88px)}
-.hero .sobre{color:var(--arena)}
+.hero .sobre{color:var(--arena);text-shadow:0 1px 14px rgba(48,36,32,.75)}
 .hero h1{color:var(--arena);font-size:clamp(38px,4.7vw,68px);max-width:7.4em;margin-bottom:clamp(26px,3vw,40px);line-height:1.04}
 .hero .enlace-flecha{color:var(--arena)}
 @keyframes acercar{from{transform:scale(1.07)}to{transform:scale(1)}}
@@ -95,16 +96,16 @@ ul,ol{margin:0;padding:0;list-style:none}
 .foto-b{position:absolute;left:0;bottom:0;width:52%;aspect-ratio:4/3;object-fit:cover;border:10px solid var(--arena);border-left:0;border-bottom:0}
 
 .haciendas-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start;margin-bottom:44px}
-.indice{counter-reset:h;border-top:1px solid var(--linea)}
-.indice li{counter-increment:h;border-bottom:1px solid var(--linea)}
-.indice a{display:grid;grid-template-columns:2.4em 1fr auto;align-items:baseline;gap:8px;padding:18px 0;text-decoration:none;transition:padding .35s var(--suave),color .25s}
-.indice a::before{content:counter(h,decimal-leading-zero);font-size:12px;letter-spacing:.12em;color:var(--terracota)}
+.indice{border-top:1px solid var(--linea)}
+.indice li{border-bottom:1px solid var(--linea)}
+.indice a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:16px;padding:18px 0;text-decoration:none;transition:padding .35s var(--suave),color .25s}
 .indice .nombre{font-family:var(--display);font-size:clamp(22px,2.5vw,34px);color:var(--chocolate);line-height:1.15;transition:color .25s}
 .indice .cuenta{font-size:13px;letter-spacing:.06em;color:var(--chocolate);white-space:nowrap}
 .indice a:hover{padding-left:12px}
-.indice a:hover .nombre{color:var(--terracota)}
+.indice a:hover .nombre,.indice a.activa .nombre{color:var(--terracota)}
 .haciendas-foto{margin:0;position:sticky;top:110px}
-.haciendas-foto img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.haciendas-foto img{width:100%;aspect-ratio:5/4;object-fit:cover;background:var(--linea);transition:opacity .3s var(--suave)}
+.haciendas-foto img.cambia{opacity:0}
 figcaption{font-size:13px;color:var(--chocolate);margin-top:12px;letter-spacing:.02em}
 
 .parejas{padding-top:var(--aire)}
@@ -155,7 +156,7 @@ figcaption{font-size:13px;color:var(--chocolate);margin-top:12px;letter-spacing:
 .cierre h2{color:var(--arena);font-size:clamp(34px,5vw,68px);margin-bottom:20px}
 .cierre p{margin-bottom:34px;font-size:18px}
 
-.pie{background:var(--chocolate);color:var(--arena);padding:clamp(56px,8vw,96px) var(--borde) 32px}
+.pie{background:var(--chocolate);color:var(--arena);padding:clamp(56px,8vw,96px) var(--canal) 32px}
 .pie-marca{display:flex;align-items:center;gap:24px;max-width:var(--ancho);margin:0 auto clamp(40px,6vw,72px)}
 .pie-marca img{width:64px}
 .pie-lema{font-family:var(--display);font-size:clamp(24px,3vw,38px);margin:0;line-height:1.15}
@@ -170,7 +171,7 @@ figcaption{font-size:13px;color:var(--chocolate);margin-top:12px;letter-spacing:
 .lista-cabeza{max-width:var(--ancho);margin:0 auto;padding:clamp(56px,8vw,112px) var(--borde) 0}
 .lista-cabeza h1{font-size:clamp(44px,7vw,104px)}
 .lista-intro{margin:24px 0 0;max-width:54ch;font-size:19px;color:var(--chocolate)}
-.filtros{display:flex;gap:10px;margin-top:40px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
 .filtros::-webkit-scrollbar{display:none}
 .filtros a{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-size:14px;color:var(--chocolate);background:transparent;transition:border-color .25s,background .25s,color .25s}
 .filtros a:hover{border-color:var(--chocolate)}
@@ -245,14 +246,24 @@ figcaption{font-size:13px;color:var(--chocolate);margin-top:12px;letter-spacing:
 @media (max-width:560px){
   body{font-size:16.5px}
   .rejilla{grid-template-columns:1fr}
-  .hero img{object-position:39% 60%}
-  .hero-texto{padding-top:120px}
-  .indice a{grid-template-columns:2em 1fr;padding:16px 0}
-  .indice .cuenta{grid-column:2}
+  .filtros{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--borde));padding:0 var(--borde) 10px;scrollbar-width:none}
+  .indice a{padding:16px 0}
   .diario-lista .tarjeta{grid-template-columns:96px 1fr;column-gap:16px}
   .prosa{font-size:17.5px}
   .pie-marca{align-items:flex-start}
   .paginas{font-size:14px}
+}
+
+/* En pantallas angostas la foto va arriba y el texto debajo, sobre arena: la pareja y el titular no se tapan. */
+@media (max-width:700px){
+  .hero{display:block;min-height:0;background:var(--arena);color:var(--gris)}
+  .hero picture{position:relative;inset:auto;display:block;height:62svh;min-height:380px}
+  .hero img{object-position:50% 60%}
+  .hero::after{bottom:auto;height:62svh;min-height:380px;background:linear-gradient(180deg,rgba(48,36,32,.5) 0%,rgba(48,36,32,0) 30%)}
+  .hero-texto{padding:34px var(--borde) 0}
+  .hero .sobre{color:var(--terracota);text-shadow:none}
+  .hero h1{color:var(--chocolate);max-width:none}
+  .hero .enlace-flecha{color:var(--chocolate)}
 }
 
 @media (prefers-reduced-motion:reduce){
