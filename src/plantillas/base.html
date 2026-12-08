@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulo }}</title>
+<meta name="description" content="{{ descripcion }}">
+{{ robots }}
+<link rel="canonical" href="{{ canonica }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YUC’ATÅLOVE">
+<meta property="og:title" content="{{ titulo }}">
+<meta property="og:description" content="{{ descripcion }}">
+{{ og_imagen }}
+<meta name="theme-color" content="#FAF4EE">
+<link rel="icon" href="{{ base }}recursos/marca/favicon-isologo-64.png" type="image/png">
+<link rel="apple-touch-icon" href="{{ base }}recursos/marca/apple-touch-icon.png">
+<link rel="preload" href="{{ base }}recursos/fuentes/the-seasons-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ base }}recursos/fuentes/gotham-rounded-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ base }}css/sitio.css">
+</head>
+<body class="{{ clase }}">
+<a class="saltar" href="#contenido">Skip to content</a>
+{{ cabecera }}
+<main id="contenido">
+{{ contenido }}
+</main>
+{{ pie }}
+<script src="{{ base }}js/sitio.js" defer></script>
+</body>
+</html>

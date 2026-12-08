@@ -1,0 +1,87 @@
+<section class="hero">
+  <picture>
+    <source media="(max-width: 700px)" srcset="{{ base }}recursos/fotos/portada-800.webp">
+    <img src="{{ base }}recursos/fotos/portada-1400.webp" srcset="{{ base }}recursos/fotos/portada-1400.webp 1400w, {{ base }}recursos/fotos/portada-2200.webp 2200w" sizes="100vw" alt="A couple walks hand in hand across the lawn of a nineteenth-century hacienda in Yucatán" width="2200" height="1467" fetchpriority="high">
+  </picture>
+  <div class="hero-texto">
+    <p class="sobre">Destination wedding planners · Mérida, México</p>
+    <h1>Your wedding in Yucatán, planned by the people who live here.</h1>
+    <div class="acciones">
+      <a class="boton" href="{{ contacto }}">Start planning with us</a>
+      <a class="enlace-flecha" href="{{ base }}journal/">See real weddings</a>
+    </div>
+  </div>
+</section>
+
+<section class="seccion presentacion">
+  <div class="presentacion-texto" data-aparece>
+    <p class="sobre">Who we are</p>
+    <p class="declaracion">We are a team of planners based in Mérida. For more than ten years we have helped couples marry in haciendas, cenotes and colonial houses across Yucatán.</p>
+    <p>We stay with you through every step: the venue, the legal or symbolic ceremony, the people who cook, play and photograph, and the days your guests spend here. You enjoy the planning; we carry the details.</p>
+    <a class="enlace-flecha" href="{{ equipo }}">Meet the team</a>
+  </div>
+  <div class="presentacion-fotos">
+    <img class="foto-a" src="{{ base }}recursos/fotos/pareja-luces-640.webp" srcset="{{ base }}recursos/fotos/pareja-luces-640.webp 640w, {{ base }}recursos/fotos/pareja-luces-1080.webp 1080w" sizes="(min-width: 900px) 34vw, 78vw" alt="A bride and groom laugh together at a long table under string lights" width="1080" height="1080" loading="lazy">
+    <img class="foto-b" src="{{ base }}recursos/fotos/ramo-640.webp" srcset="{{ base }}recursos/fotos/ramo-640.webp 640w, {{ base }}recursos/fotos/ramo-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 52vw" alt="A bouquet of orchids, tulips and roses held between the couple" width="1200" height="801" loading="lazy">
+  </div>
+</section>
+
+<section class="seccion haciendas" id="haciendas">
+  <header class="seccion-cabeza" data-aparece>
+    <p class="sobre">Where you could marry</p>
+    <h2>Haciendas we know stone by stone.</h2>
+    <p>Each name opens the weddings we have planned there, with photographs and notes from the day.</p>
+  </header>
+  <div class="haciendas-cuerpo">
+    <ol class="indice">{{ haciendas }}</ol>
+    <figure class="haciendas-foto">
+      <img src="{{ base }}recursos/fotos/ceremonia-1000.webp" srcset="{{ base }}recursos/fotos/ceremonia-1000.webp 1000w, {{ base }}recursos/fotos/ceremonia-1800.webp 1800w" sizes="(min-width: 900px) 48vw, 100vw" alt="Guests seated on a lawn watch a ceremony in front of a stone arch at a hacienda" width="1800" height="993" loading="lazy">
+      <figcaption>A garden ceremony at Hacienda Sac Chich.</figcaption>
+    </figure>
+  </div>
+  <a class="enlace-flecha" href="{{ base }}c/hacienda-wedding-venue/">See all venues</a>
+</section>
+
+<section class="parejas" aria-labelledby="parejas-titulo">
+  <header class="seccion-cabeza" data-aparece>
+    <p class="sobre">Real weddings</p>
+    <h2 id="parejas-titulo">Every couple, their own celebration.</h2>
+  </header>
+  <ul class="tira">
+    <li><img src="{{ base }}recursos/fotos/pareja-1-480.webp" srcset="{{ base }}recursos/fotos/pareja-1-480.webp 480w, {{ base }}recursos/fotos/pareja-1-800.webp 800w" sizes="(min-width: 900px) 24vw, 62vw" alt="A bride with a bouquet of roses smiles at her groom" width="800" height="800" loading="lazy"></li>
+    <li><img src="{{ base }}recursos/fotos/pareja-2-480.webp" srcset="{{ base }}recursos/fotos/pareja-2-480.webp 480w, {{ base }}recursos/fotos/pareja-2-800.webp 800w" sizes="(min-width: 900px) 24vw, 62vw" alt="A couple in a tuxedo and a satin gown pose against an old stone wall" width="800" height="800" loading="lazy"></li>
+    <li><img src="{{ base }}recursos/fotos/pareja-3-480.webp" srcset="{{ base }}recursos/fotos/pareja-3-480.webp 480w, {{ base }}recursos/fotos/pareja-3-800.webp 800w" sizes="(min-width: 900px) 24vw, 62vw" alt="A couple in traditional red wedding dress embrace among tropical flowers" width="800" height="800" loading="lazy"></li>
+    <li><img src="{{ base }}recursos/fotos/pareja-4-480.webp" srcset="{{ base }}recursos/fotos/pareja-4-480.webp 480w, {{ base }}recursos/fotos/pareja-4-800.webp 800w" sizes="(min-width: 900px) 24vw, 62vw" alt="Two grooms hold hands and touch foreheads" width="800" height="800" loading="lazy"></li>
+    <li><img src="{{ base }}recursos/fotos/pareja-5-480.webp" srcset="{{ base }}recursos/fotos/pareja-5-480.webp 480w, {{ base }}recursos/fotos/pareja-5-800.webp 800w" sizes="(min-width: 900px) 24vw, 62vw" alt="A groom lifts his bride in front of a rattan chair under a garland of marigolds" width="800" height="800" loading="lazy"></li>
+  </ul>
+</section>
+
+<section class="seccion reconocimientos" aria-labelledby="rec-titulo">
+  <h2 class="sobre" id="rec-titulo">Recognition</h2>
+  <ul>
+    <li><span>Best Yucatecan Wedding Planner</span><span>Lo Mejor de Yucatán 2023 · México Desconocido</span></li>
+    <li><span>Distintivo Yucatán 2026</span><span>Hospitality, service and consistent standards</span></li>
+    <li><span>Junebug Weddings member</span><span>2024</span></li>
+  </ul>
+</section>
+
+<section class="seccion diario">
+  <header class="seccion-cabeza" data-aparece>
+    <p class="sobre">Journal</p>
+    <h2>Notes from {{ total_blogs }} stories and counting.</h2>
+  </header>
+  <div class="diario-cuerpo">
+    <div class="diario-destacado">{{ destacado }}</div>
+    <div class="diario-lista">{{ recientes }}</div>
+  </div>
+  <a class="enlace-flecha" href="{{ base }}journal/">Read the journal</a>
+</section>
+
+<section class="cierre">
+  <img src="{{ base }}recursos/fotos/camino-1000.webp" srcset="{{ base }}recursos/fotos/camino-1000.webp 1000w, {{ base }}recursos/fotos/camino-1920.webp 1920w" sizes="100vw" alt="A couple walks down a garden path at dusk, with a hacienda lit behind them" width="1920" height="1080" loading="lazy">
+  <div class="cierre-texto">
+    <h2>Tell us about the wedding you have in mind.</h2>
+    <p>A date, a guest count or just a feeling is enough to begin.</p>
+    <a class="boton claro" href="{{ contacto }}">Start planning with us</a>
+  </div>
+</section>

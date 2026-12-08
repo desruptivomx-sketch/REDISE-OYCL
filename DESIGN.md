@@ -1,0 +1,98 @@
+# DESIGN.md
+
+Fuente de verdad visual del sitio web de YUC'ATÅLOVE. Los valores de marca se tomaron de `desruptivomx-sketch/APPCONTYL` y del `DESIGN.md` de los correos (`mailingycl`). Lo marcado como *Pendiente* no debe inventarse.
+
+## 1. Producto
+
+- **Qué es:** el sitio de YUC'ATÅLOVE, que planea bodas de destino en haciendas de Yucatán.
+- **Para quién:** parejas, en su mayoría de Estados Unidos y Canadá. El sitio se escribe en inglés; hay blogs en español.
+- **Tarea del visitante:** entender quién planea, ver bodas reales y lugares, y escribir para empezar.
+- **Qué debe sentirse:** cálido, sereno, editorial. Una revista de bodas hecha por gente del lugar, no un catálogo.
+- **Qué lo hace propio:** arena y terracota, la tipografía The Seasons en grande, fotografía real de haciendas como protagonista y el índice de haciendas con el número de historias de cada una.
+
+## 2. Color
+
+| Token | Valor | Uso |
+|---|---|---|
+| `arena` | `#FAF4EE` | Fondo general; texto sobre foto y sobre chocolate |
+| `terracota` | `#AB391B` | Botón principal, sobretítulos, enlaces dentro de un blog |
+| `chocolate` | `#674E4A` | Titulares, texto secundario, pie y franja de cierre |
+| `gris` | `#303030` | Texto de lectura |
+| `linea` | `#E6DAD3` | Separadores y bordes |
+| `rosa` | `#C3ACA9` | Solo decorativo |
+
+El terracota se reserva para la acción y para un acento tipográfico por bloque.
+
+## 3. Tipografía
+
+| Rol | Familia | Respaldo |
+|---|---|---|
+| Titulares | The Seasons | Georgia |
+| Texto | Gotham Rounded Light | Fuentes del sistema |
+
+- Sobretítulo: mayúsculas pequeñas con espaciado amplio, en terracota.
+- Solo hay un peso de Gotham Rounded. El énfasis dentro de un blog se marca con color, no con negrita.
+- Los tamaños exactos viven en `src/css/sitio.css`.
+- *Pendiente:* confirmar la licencia web de ambas familias antes del lanzamiento.
+
+## 4. Espaciado y retícula
+
+- Ancho máximo amplio con margen lateral fluido.
+- Columna de lectura angosta en los blogs.
+- Composiciones asimétricas de dos columnas en escritorio, una columna por debajo de 900 px.
+
+## 5. Forma
+
+- Botones en píldora.
+- Fotos y bloques con esquinas rectas. Sin sombras.
+- Separadores de 1 px en `linea`.
+
+## 6. Componentes
+
+| Componente | Dónde | Función |
+|---|---|---|
+| Cabecera | Todas | Logotipo y menú. En la portada es transparente sobre la foto hasta bajar |
+| Foto principal | Portada | Foto a pantalla completa con titular y acción principal |
+| Presentación | Portada | Declaración en tipografía grande con dos fotos desplazadas |
+| Índice de haciendas | Portada | Lista numerada; cada nombre abre sus bodas |
+| Tira de parejas | Portada | Fotos de bodas reales |
+| Reconocimientos | Portada | Premios en lista tipográfica, sin insignias |
+| Tarjeta de blog | Listados, portada, relacionados | Foto, categoría, título, resumen y fecha |
+| Prosa | Blog | Estilos del contenido que llega de WordPress |
+| Invitación | Blog | Cierre con la acción de contacto |
+| Franja de cierre | Portada | Acción de contacto |
+| Pie | Todas | Dirección, teléfono, secciones y redes |
+
+Una sola acción principal por pantalla: empezar a planear.
+
+## 7. Movimiento
+
+- Las cabezas de sección aparecen al entrar en pantalla. El contenido de lectura no se anima.
+- Todo se desactiva con "reducir movimiento".
+
+## 8. Voz y textos
+
+- En inglés, cálido y directo, en primera persona del plural.
+- Sin cifras, premios ni testimonios que no estén confirmados. Los premios de la portada salen del sitio actual.
+- Botones que nombran la acción.
+- La marca se escribe YUC'ATÅLOVE.
+
+## 9. Responsive
+
+Se comprueba a 390 px y a 1440 px. El menú se pliega por debajo de 760 px.
+
+## 10. Accesibilidad
+
+- Texto alternativo en las fotos de la portada; los blogs conservan el que tengan en WordPress.
+- Foco visible y navegación con teclado.
+- Objetivo WCAG 2.2 AA, sin declarar conformidad.
+
+## 11. Registro de decisiones
+
+| Fecha | Decisión | Motivo |
+|---|---|---|
+| 2026-12-08 | Sitio estático con los blogs leídos de WordPress | Diseño sin las limitaciones de Elementor y blogs sin migrar |
+| 2026-12-08 | Cada blog conserva su dirección | Conservar el posicionamiento en Google |
+| 2026-12-08 | Se quitan los enlaces internos rotos al generar | Había 221 en 142 blogs |
+| 2026-12-08 | Tres blogs relacionados al final de cada blog | 373 de 424 blogs no recibían enlaces de otros |
+| 2026-12-08 | Reconocimientos como texto, sin insignias | Evitar ruido visual |
