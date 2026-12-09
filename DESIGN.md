@@ -29,8 +29,12 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 |---|---|---|
 | Titulares | The Seasons | Georgia |
 | Texto | Gotham Rounded Light | Fuentes del sistema |
+| Rótulos (menú, botones, etiquetas, fechas, pies de foto, filtros) | Behavior, siempre en mayúsculas y con espaciado amplio | Gotham Rounded |
+| Títulos pequeños y entradillas (tarjetas de blog, pasos del hilo, resumen de cada blog, subtítulos dentro del texto) | Browie | The Seasons |
 
 - Sobretítulo: mayúsculas pequeñas con espaciado amplio, en terracota.
+- Behavior solo tiene mayúsculas y le faltan los signos · — – → ¿ ¡ (caen a Gotham Rounded): no usarla en frases ni preguntas. A Browie le faltan · — – →.
+- Licencia web de Behavior y Browie: *Pendiente* de confirmar (el repositorio es público).
 - Solo hay un peso de Gotham Rounded. El énfasis dentro de un blog se marca con color, no con negrita.
 - Los tamaños exactos viven en `src/css/sitio.css`.
 - *Pendiente:* confirmar la licencia web de ambas familias antes del lanzamiento.
@@ -103,3 +107,5 @@ Se comprueba a 390 px y a 1440 px. El menú se pliega por debajo de 760 px.
 | 2026-12-09 | Sección de hilo con anillos, a partir de una referencia de Behance con perlas | Dar a la portada un momento propio de boda sin salir de la paleta |
 | 2026-12-09 | Sobretítulo solo en la foto principal; se quitó del resto de secciones | Repetido en cada bloque se leía como plantilla |
 | 2026-12-09 | Cierre con panel montado sobre la foto, no texto centrado sobre foto oscurecida | Era el patrón más reconocible de plantilla |
+| 2026-12-09 | Cuatro fuentes con un papel cada una: The Seasons titulares grandes, Browie títulos pequeños y entradillas, Behavior rótulos, Gotham Rounded lectura | Antes todo lo pequeño iba en la misma fuente y no había jerarquía entre un título de tarjeta y una etiqueta |
+| 2026-12-09 | Cabecera de blog alineada a la izquierda, con entradilla y ficha de datos a la derecha | La cabecera centrada con categoría arriba era el patrón genérico de blog |

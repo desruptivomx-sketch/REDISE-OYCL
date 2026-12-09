@@ -308,7 +308,7 @@ def main():
             portada = ""                             # el blog ya abre con esa misma foto
         etiquetas = "".join(f'<a href="{url_cat(c)}">{html.escape(html.unescape(c["name"]))}</a>' for c in p["cats"][:3] if c["count"])
         es = p["lang"] == "es"
-        cuerpo = llenar(t_entrada, **comun, titulo=html.escape(p["titulo"]), fecha=fecha(p["date"], p["lang"]), iso=p["date"][:10],
+        cuerpo = llenar(t_entrada, **comun, titulo=html.escape(p["titulo"]), resumen=html.escape(p["resumen"]), fecha=fecha(p["date"], p["lang"]), iso=p["date"][:10],
                         minutos=f'{p["minutos"]} min de lectura' if es else f'{p["minutos"]} min read', etiquetas=etiquetas, portada=portada,
                         cuerpo=p["cuerpo"], relacionados="".join(tarjeta(q, 480) for q in rel),
                         seguir="Sigue leyendo" if es else "Keep reading", volver="Todos los artículos" if es else "All journal entries",

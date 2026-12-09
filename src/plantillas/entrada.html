@@ -1,8 +1,12 @@
 <article class="entrada">
   <header class="entrada-cabeza">
-    <p class="sobre etiquetas">{{ etiquetas }}</p>
     <h1>{{ titulo }}</h1>
-    <p class="entrada-datos"><time datetime="{{ iso }}">{{ fecha }}</time> · {{ minutos }}</p>
+    <p class="entrada-resumen">{{ resumen }}</p>
+    <div class="entrada-ficha">
+      <span class="etiquetas">{{ etiquetas }}</span>
+      <time datetime="{{ iso }}">{{ fecha }}</time>
+      <span>{{ minutos }}</span>
+    </div>
   </header>
   {{ portada }}
   <div class="prosa">
