@@ -64,6 +64,7 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Reconocimientos | Portada | Premios en lista tipográfica, sin insignias |
 | Tarjeta de blog | Listados, portada, relacionados | Foto, categoría, título, resumen y fecha |
 | Prosa | Blog | Estilos del contenido que llega de WordPress |
+| Galería | Blog | Dos o más fotos seguidas se agrupan al generar en filas justificadas de dos (tres si el total es impar), más anchas que el texto. Las fotos con enlace (banners) quedan fuera |
 | Invitación | Blog | Cierre con la acción de contacto |
 | Cierre | Portada | Foto sin oscurecer y, montado sobre su borde inferior izquierdo, un panel arena con la acción de contacto |
 | Pie | Todas | Dirección, teléfono, secciones y redes |
@@ -111,3 +112,4 @@ Se comprueba a 390 px y a 1440 px. El menú se pliega por debajo de 760 px.
 | 2026-12-09 | Cabecera de blog alineada a la izquierda, con entradilla y ficha de datos a la derecha | La cabecera centrada con categoría arriba era el patrón genérico de blog |
 | 2026-12-09 | El hilo conserva su forma y los anillos dibujados pasan a ser fotos reales recortadas | El hilo gustó; los dibujos no. Se probó una versión con foto fija y se descartó |
 | 2026-12-10 | Menos aire entre secciones y sin zonas vacías: la foto de haciendas ocupa el alto de la lista, el diario lleva cuatro notas a la derecha, el panel de cierre queda dentro de la foto | Había franjas en blanco sin contenido junto a columnas más cortas |
+| 2026-12-10 | Las fotos seguidas de un blog forman galería en filas, no una columna | Apiladas dejaban márgenes vacíos a ambos lados y páginas de más de 20 000 px |

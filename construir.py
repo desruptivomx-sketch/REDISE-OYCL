@@ -134,6 +134,22 @@ def limpiar(crudo, enlace):
         h = re.sub(r"<(p|h2|h3|h4|li|ul|ol|figure|figcaption|strong|em|blockquote|a)(?: [^>]*)?>(?:\s|&nbsp;| |<br>)*</\1>", "", h)
     h = re.sub(r"(?:<br>\s*){3,}", "<br><br>", h)
     h = re.sub(r"\n\s*\n+", "\n", h).strip()
+    # Dos o más fotos seguidas se agrupan en filas justificadas (misma altura por fila, sin huecos).
+    # Las fotos con enlace suelen ser banners y se quedan fuera.
+    una = r"(?:<p>\s*<img [^>]*>\s*</p>|<figure(?: [^>]*)?>\s*<img [^>]*>\s*</figure>)"
+    def galeria(m):
+        fotos = re.findall(r"<img [^>]*>", m.group(0))
+        def razon(f):
+            a, b = re.search(r'width="(\d+)"', f), re.search(r'height="(\d+)"', f)
+            return round(int(a.group(1)) / int(b.group(1)), 3) if a and b and int(b.group(1)) else 0.667
+        filas, resto = [], fotos
+        if len(resto) % 2:              # impares: la primera fila lleva tres
+            filas.append(resto[:3]); resto = resto[3:]
+        filas += [resto[k:k + 2] for k in range(0, len(resto), 2)]
+        return '<div class="galeria">' + "".join(
+            '<div class="galeria-fila">' + "".join(f'<span style="--r:{razon(f)}">{f}</span>' for f in fila) + "</div>"
+            for fila in filas) + "</div>"
+    h = re.sub(rf"{una}(?:\s*{una})+", galeria, h)
     return h, p.fotos
 
 
