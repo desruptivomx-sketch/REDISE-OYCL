@@ -263,6 +263,10 @@ def main():
     # --- piezas comunes ---
     robots = '<meta name="robots" content="noindex, nofollow">' if arg.prueba else '<meta name="robots" content="index, follow, max-image-preview:large">'
     marco, cabecera, pie = plantilla("base.html"), plantilla("_cabecera.html"), plantilla("_pie.html")
+    # Huella del CSS y el JS en su dirección: así el navegador no sirve una copia vieja tras un cambio
+    import hashlib
+    huella = hashlib.sha1((RAIZ / "src" / "css" / "sitio.css").read_bytes() + (RAIZ / "src" / "js" / "sitio.js").read_bytes()).hexdigest()[:8]
+    marco = marco.replace("css/sitio.css", f"css/sitio.css?v={huella}").replace("js/sitio.js", f"js/sitio.js?v={huella}")
     comun = dict(base=base, publico=PUBLICO, contacto=CONF["contacto_url"], telefono=CONF["telefono"], telefono_enlace=CONF["telefono_enlace"],
                  direccion=CONF["direccion"], instagram=CONF["instagram"], pinterest=CONF["pinterest"], tiktok=CONF["tiktok"],
                  youtube=CONF["youtube"], equipo=CONF["equipo_url"], anio=time.strftime("%Y"))

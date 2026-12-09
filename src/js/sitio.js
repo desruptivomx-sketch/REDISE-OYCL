@@ -66,24 +66,29 @@
     });
   }
 
-  /* Hilo con anillos: el avance (0 a 1) sigue al desplazamiento. Sin movimiento reducido. */
+  /* Hilo con anillos: al entrar en pantalla se dibuja solo, de principio a fin, y los anillos caen uno tras otro.
+     No depende de cuánto se desplace la persona. Sin movimiento reducido. */
   var hilo = document.querySelector("[data-hilo]");
-  if (hilo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (hilo && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var lienzo = hilo.querySelector(".hilo-lienzo");
-    var pendiente = false;
-    var medir = function () {
-      pendiente = false;
-      var r = lienzo.getBoundingClientRect();
-      var alto = window.innerHeight;
-      // Empieza cuando el hilo asoma por abajo y termina cuando la sección ya se ve entera
-      var fin = Math.max(alto * 0.12, Math.min(alto * 0.42, alto - r.height - 20));
-      var a = (alto * 0.98 - r.top) / (alto * 0.98 - fin);
-      hilo.style.setProperty("--avance", Math.max(0, Math.min(1, a)).toFixed(3));
-    };
-    var pedir = function () { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
-    medir();
-    window.addEventListener("scroll", pedir, { passive: true });
-    window.addEventListener("resize", pedir);
+    if (lienzo.getBoundingClientRect().top > window.innerHeight * 0.8) {
+      hilo.style.setProperty("--avance", "0");
+      var dibujar = function () {
+        var inicio = null, dura = 2800;
+        var paso = function (t) {
+          if (inicio === null) inicio = t;
+          var x = Math.min(1, (t - inicio) / dura);
+          var suave = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+          hilo.style.setProperty("--avance", suave.toFixed(3));
+          if (x < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      };
+      var ojo = new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { ojo.disconnect(); dibujar(); }
+      }, { rootMargin: "0px 0px -30% 0px" });
+      ojo.observe(lienzo);
+    }
   }
 
   var piezas = document.querySelectorAll("[data-aparece]");

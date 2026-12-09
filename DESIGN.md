@@ -58,7 +58,7 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Cabecera | Todas | Logotipo y menú. En la portada es transparente sobre la foto hasta bajar |
 | Foto principal | Portada | Foto a pantalla completa con titular y acción principal. En móvil la foto va arriba y el texto debajo, sobre arena |
 | Presentación | Portada | Declaración en tipografía grande con dos fotos desplazadas |
-| Hilo con anillos | Portada | Tres compromisos del servicio sobre un hilo que se dibuja al bajar; de él cuelgan fotos reales de anillos, recortadas sin fondo y giradas, que aparecen al llegar el hilo. En móvil el hilo es vertical |
+| Hilo con anillos | Portada | Tres compromisos del servicio sobre un hilo que se dibuja solo al entrar en pantalla (2,8 s, no depende del desplazamiento); de él cuelgan fotos reales de anillos, recortadas sin fondo y giradas, que aparecen al llegar el hilo. En móvil el hilo es vertical |
 | Índice de haciendas | Portada | Lista con el número de historias; cada nombre abre sus bodas y, con cursor, muestra una foto de esa hacienda |
 | Tira de parejas | Portada | Fotos de bodas reales |
 | Reconocimientos | Portada | Premios en lista tipográfica, sin insignias |
