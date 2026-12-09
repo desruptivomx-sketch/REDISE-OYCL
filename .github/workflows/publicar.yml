@@ -32,7 +32,7 @@ jobs:
       - name: Generar el sitio
         run: python3 construir.py --base "/${{ github.event.repository.name }}/" --prueba
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _sitio
       - id: despliegue
