@@ -112,10 +112,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .haciendas-foto img.cambia{opacity:0}
 figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margin-top:14px;letter-spacing:.14em}
 
-/* ---------- Hilo con anillos: se dibuja al bajar y cada anillo gira al llegar a su lugar ---------- */
+/* ---------- Hilo: se dibuja al entrar en pantalla y cada nudo aparece al llegar el trazo ---------- */
 .hilo{padding-top:var(--aire);--avance:1;overflow:hidden}
 .hilo .seccion-cabeza{max-width:var(--ancho);margin-inline:auto;padding:0 var(--borde);margin-bottom:0}
-.hilo-lienzo{position:relative;height:480px;--alto-hilo:215px}
+.hilo-lienzo{position:relative;height:420px;--alto-hilo:215px}
 /* El hilo se descubre de izquierda a derecha con un recorte: no depende de la longitud del trazo */
 .hilo-linea{position:absolute;left:0;top:0;width:100%;height:var(--alto-hilo);overflow:visible;clip-path:inset(-20px calc((1 - var(--avance)) * 100%) -20px 0)}
 .hilo-linea path{fill:none;stroke:var(--rosa);stroke-width:1.5;vector-effect:non-scaling-stroke;}
@@ -124,10 +124,7 @@ figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margi
 .hilo-pasos li:nth-child(1){--yn:.4}
 .hilo-pasos li:nth-child(2){--yn:.767}
 .hilo-pasos li:nth-child(3){--yn:.367}
-.anillo{display:block;width:var(--w);margin:var(--sube) auto 18px;opacity:var(--p);transform:perspective(700px) rotateY(calc((1 - var(--p)) * 80deg)) translateY(calc((1 - var(--p)) * -14px)) rotate(var(--giro));transform-origin:50% 12%;will-change:transform;--w:150px;--giro:-24deg;--sube:-30px}
-.anillo.grande{--w:176px;--giro:14deg;--sube:-58px}
-.anillo.par{--w:190px;--giro:-8deg;--sube:-36px}
-.anillo img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 10px rgba(103,78,74,.12))}
+.nudo{display:block;width:11px;height:11px;margin:-5.5px auto 22px;border-radius:50%;background:var(--terracota);box-shadow:0 0 0 calc(var(--p) * 7px) rgba(171,57,27,.1);transform:scale(var(--p))}
 .hilo-pasos h3{font-family:var(--subtitulo);letter-spacing:0;font-size:clamp(21px,2vw,26px);margin-bottom:10px;opacity:var(--p)}
 .hilo-pasos p{font-size:15.5px;line-height:1.55;margin:0;color:var(--gris);opacity:var(--p)}
 @media (max-width:900px){
@@ -136,8 +133,7 @@ figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margi
   .hilo-pasos{position:relative;border-left:1px solid var(--rosa);margin-left:42px}
   .hilo-pasos li{position:relative;left:auto;top:auto;width:auto;transform:none;text-align:left;padding:0 0 44px 64px;min-height:96px}
   .hilo-pasos li:last-child{padding-bottom:8px}
-  .anillo,.anillo.grande,.anillo.par{position:absolute;left:-46px;top:-10px;width:92px;margin:0;transform-origin:50% 50%}
-  .anillo.par{width:104px;left:-52px}
+  .nudo{position:absolute;left:-6px;top:6px;margin:0}
 }
 
 .parejas{padding-top:var(--aire)}

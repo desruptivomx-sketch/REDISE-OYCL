@@ -66,7 +66,7 @@
     });
   }
 
-  /* Hilo con anillos: al entrar en pantalla se dibuja solo, de principio a fin, y los anillos caen uno tras otro.
+  /* Hilo: al entrar en pantalla se dibuja solo, de principio a fin, y los nudos aparecen uno tras otro.
      No depende de cuánto se desplace la persona. Sin movimiento reducido. */
   var hilo = document.querySelector("[data-hilo]");
   if (hilo && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
