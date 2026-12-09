@@ -25,31 +25,31 @@
   </div>
 </section>
 
-<section class="hilo" data-hilo aria-labelledby="hilo-titulo">
-  <header class="seccion-cabeza" data-aparece>
-    <h2 id="hilo-titulo">You say yes. We carry the rest.</h2>
-  </header>
-  <div class="hilo-lienzo">
-    <svg class="hilo-linea" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,30 C70,30 90,120 170,120 S380,230 500,230 S730,110 830,110 S960,20 1000,6" pathLength="1"/>
-    </svg>
-    <ol class="hilo-pasos">
-      <li style="--en:.17">
-        <span class="anillo"><svg viewBox="0 0 120 132" aria-hidden="true"><defs><linearGradient id="oro-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF4EE"/><stop offset=".35" stop-color="#C3ACA9"/><stop offset=".62" stop-color="#674E4A"/><stop offset="1" stop-color="#E6DAD3"/></linearGradient></defs><circle cx="60" cy="72" r="46" fill="none" stroke="url(#oro-1)" stroke-width="9"/><circle cx="60" cy="72" r="50" fill="none" stroke="#FAF4EE" stroke-width="1" opacity=".7"/></svg></span>
+<section class="anillos" data-anillos aria-labelledby="anillos-titulo">
+  <div class="anillos-texto">
+    <h2 id="anillos-titulo" data-aparece>You say yes. We carry the rest.</h2>
+    <ol class="anillos-pasos">
+      <li class="activo">
+        <img class="anillo-paso" src="{{ base }}recursos/fotos/anillo-solitario-560.webp" srcset="{{ base }}recursos/fotos/anillo-solitario-560.webp 560w, {{ base }}recursos/fotos/anillo-solitario-1100.webp 1100w" sizes="(min-width: 901px) 46vw, 220px" alt="A solitaire engagement ring with a round diamond and a line of small stones on the band" width="1100" height="1100" loading="lazy">
         <h3>The place</h3>
         <p>We know each hacienda, its light and its rules, and help you choose the one that fits your day.</p>
       </li>
-      <li style="--en:.5">
-        <span class="anillo grande"><svg viewBox="0 0 120 132" aria-hidden="true"><defs><linearGradient id="oro-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF4EE"/><stop offset=".35" stop-color="#C3ACA9"/><stop offset=".62" stop-color="#674E4A"/><stop offset="1" stop-color="#E6DAD3"/></linearGradient></defs><path d="M60 4 76 16 60 34 44 16Z" fill="#FFFFFF" stroke="#C3ACA9" stroke-width="1.5" stroke-linejoin="round"/><path d="M44 16H76M52 16 60 34 68 16M52 16 60 4 68 16" fill="none" stroke="#C3ACA9" stroke-width="1"/><circle cx="60" cy="72" r="46" fill="none" stroke="url(#oro-2)" stroke-width="9"/><circle cx="60" cy="72" r="50" fill="none" stroke="#FAF4EE" stroke-width="1" opacity=".7"/></svg></span>
+      <li>
+        <img class="anillo-paso" src="{{ base }}recursos/fotos/anillo-compromiso-560.webp" srcset="{{ base }}recursos/fotos/anillo-compromiso-560.webp 560w, {{ base }}recursos/fotos/anillo-compromiso-1100.webp 1100w" sizes="(min-width: 901px) 46vw, 220px" alt="An engagement ring seen from above, its diamond held by four square prongs" width="1100" height="1100" loading="lazy">
         <h3>The ceremony</h3>
         <p>Legal or symbolic, we guide the paperwork and the ritual so it feels like yours.</p>
       </li>
-      <li style="--en:.83">
-        <span class="anillo par"><svg viewBox="0 0 170 132" aria-hidden="true"><defs><linearGradient id="oro-3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF4EE"/><stop offset=".35" stop-color="#C3ACA9"/><stop offset=".62" stop-color="#674E4A"/><stop offset="1" stop-color="#E6DAD3"/></linearGradient></defs><circle cx="60" cy="72" r="46" fill="none" stroke="url(#oro-3)" stroke-width="8"/><circle cx="112" cy="72" r="40" fill="none" stroke="url(#oro-3)" stroke-width="7"/></svg></span>
+      <li>
+        <img class="anillo-paso" src="{{ base }}recursos/fotos/anillo-argollas-560.webp" srcset="{{ base }}recursos/fotos/anillo-argollas-560.webp 560w, {{ base }}recursos/fotos/anillo-argollas-1100.webp 1100w" sizes="(min-width: 901px) 46vw, 220px" alt="Two wedding bands leaning on each other, one plain and one set with diamonds" width="1100" height="1100" loading="lazy">
         <h3>The people</h3>
         <p>Cooks, musicians, florists and photographers we trust, coordinated by one team.</p>
       </li>
     </ol>
+  </div>
+  <div class="anillos-escena">
+    <img class="activa" src="{{ base }}recursos/fotos/anillo-solitario-560.webp" srcset="{{ base }}recursos/fotos/anillo-solitario-560.webp 560w, {{ base }}recursos/fotos/anillo-solitario-1100.webp 1100w" sizes="(min-width: 901px) 46vw, 220px" alt="A solitaire engagement ring with a round diamond and a line of small stones on the band" width="1100" height="1100" loading="lazy">
+    <img src="{{ base }}recursos/fotos/anillo-compromiso-560.webp" srcset="{{ base }}recursos/fotos/anillo-compromiso-560.webp 560w, {{ base }}recursos/fotos/anillo-compromiso-1100.webp 1100w" sizes="(min-width: 901px) 46vw, 220px" alt="An engagement ring seen from above, its diamond held by four square prongs" width="1100" height="1100" loading="lazy">
+    <img src="{{ base }}recursos/fotos/anillo-argollas-560.webp" srcset="{{ base }}recursos/fotos/anillo-argollas-560.webp 560w, {{ base }}recursos/fotos/anillo-argollas-1100.webp 1100w" sizes="(min-width: 901px) 46vw, 220px" alt="Two wedding bands leaning on each other, one plain and one set with diamonds" width="1100" height="1100" loading="lazy">
   </div>
 </section>
 

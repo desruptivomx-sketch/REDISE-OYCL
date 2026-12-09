@@ -67,19 +67,24 @@
   }
 
   /* Hilo con anillos: el avance (0 a 1) sigue al desplazamiento. Sin movimiento reducido. */
-  var hilo = document.querySelector("[data-hilo]");
-  if (hilo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var lienzo = hilo.querySelector(".hilo-lienzo");
+  var anillos = document.querySelector("[data-anillos]");
+  if (anillos) {
+    var pasos = anillos.querySelectorAll(".anillos-pasos li");
+    var fotos = anillos.querySelectorAll(".anillos-escena img");
+    var actual = 0;
     var pendiente = false;
-    var medir = function () {
+    var elegir = function () {
       pendiente = false;
-      var r = lienzo.getBoundingClientRect();
-      var alto = window.innerHeight;
-      var a = (alto * 0.9 - r.top) / (alto * 0.55 + r.height * 0.35);
-      hilo.style.setProperty("--avance", Math.max(0, Math.min(1, a)).toFixed(3));
+      var linea = window.innerHeight * 0.5;
+      var cual = 0;
+      pasos.forEach(function (li, i) { if (li.getBoundingClientRect().top < linea) cual = i; });
+      if (cual === actual) return;
+      actual = cual;
+      pasos.forEach(function (li, i) { li.classList.toggle("activo", i === cual); });
+      fotos.forEach(function (f, i) { f.classList.toggle("activa", i === cual); });
     };
-    var pedir = function () { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
-    medir();
+    var pedir = function () { if (!pendiente) { pendiente = true; requestAnimationFrame(elegir); } };
+    elegir();
     window.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", pedir);
   }

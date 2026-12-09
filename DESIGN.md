@@ -30,7 +30,7 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Titulares | The Seasons | Georgia |
 | Texto | Gotham Rounded Light | Fuentes del sistema |
 | Rótulos (menú, botones, etiquetas, fechas, pies de foto, filtros) | Behavior, siempre en mayúsculas y con espaciado amplio | Gotham Rounded |
-| Títulos pequeños y entradillas (tarjetas de blog, pasos del hilo, resumen de cada blog, subtítulos dentro del texto) | Browie | The Seasons |
+| Títulos pequeños y entradillas (tarjetas de blog, pasos de la sección de anillos, resumen de cada blog, subtítulos dentro del texto) | Browie | The Seasons |
 
 - Sobretítulo: mayúsculas pequeñas con espaciado amplio, en terracota.
 - Behavior solo tiene mayúsculas y le faltan los signos · — – → ¿ ¡ (caen a Gotham Rounded): no usarla en frases ni preguntas. A Browie le faltan · — – →.
@@ -58,7 +58,7 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Cabecera | Todas | Logotipo y menú. En la portada es transparente sobre la foto hasta bajar |
 | Foto principal | Portada | Foto a pantalla completa con titular y acción principal. En móvil la foto va arriba y el texto debajo, sobre arena |
 | Presentación | Portada | Declaración en tipografía grande con dos fotos desplazadas |
-| Hilo con anillos | Portada | Tres compromisos del servicio sobre un hilo que se dibuja al bajar; cada anillo gira al llegar. Colores de la paleta (rosa, chocolate, arena) |
+| Anillos | Portada | Tres compromisos del servicio en una columna; a la derecha queda fija una foto real de anillo que cambia con cada paso al bajar. Las fotos son de fondo blanco y se funden con el fondo arena (`mix-blend-mode: multiply`). En móvil cada paso lleva su anillo al lado |
 | Índice de haciendas | Portada | Lista con el número de historias; cada nombre abre sus bodas y, con cursor, muestra una foto de esa hacienda |
 | Tira de parejas | Portada | Fotos de bodas reales |
 | Reconocimientos | Portada | Premios en lista tipográfica, sin insignias |
@@ -109,3 +109,4 @@ Se comprueba a 390 px y a 1440 px. El menú se pliega por debajo de 760 px.
 | 2026-12-09 | Cierre con panel montado sobre la foto, no texto centrado sobre foto oscurecida | Era el patrón más reconocible de plantilla |
 | 2026-12-09 | Cuatro fuentes con un papel cada una: The Seasons titulares grandes, Browie títulos pequeños y entradillas, Behavior rótulos, Gotham Rounded lectura | Antes todo lo pequeño iba en la misma fuente y no había jerarquía entre un título de tarjeta y una etiqueta |
 | 2026-12-09 | Cabecera de blog alineada a la izquierda, con entradilla y ficha de datos a la derecha | La cabecera centrada con categoría arriba era el patrón genérico de blog |
+| 2026-12-09 | La sección de anillos usa fotos reales y deja de ser tres columnas iguales con anillos dibujados | Los dibujos se veían genéricos y las tres columnas eran un patrón de plantilla |

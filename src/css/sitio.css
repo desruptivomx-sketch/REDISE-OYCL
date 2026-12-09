@@ -112,32 +112,30 @@ ul,ol{margin:0;padding:0;list-style:none}
 .haciendas-foto img.cambia{opacity:0}
 figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margin-top:14px;letter-spacing:.14em}
 
-/* ---------- Hilo con anillos: se dibuja al bajar y cada anillo gira al llegar a su lugar ---------- */
-.hilo{padding-top:var(--aire);--avance:1;overflow:hidden}
-.hilo .seccion-cabeza{max-width:var(--ancho);margin-inline:auto;padding:0 var(--borde);margin-bottom:0}
-.hilo-lienzo{position:relative;height:clamp(540px,42vw,590px);--alto-hilo:300px}
-.hilo-linea{position:absolute;left:0;top:0;width:100%;height:var(--alto-hilo);overflow:visible}
-.hilo-linea path{fill:none;stroke:var(--rosa);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--avance))}
-.hilo-pasos{position:absolute;inset:0;max-width:none}
-.hilo-pasos li{--p:clamp(0,calc((var(--avance) - var(--en) + .12) * 7),1);position:absolute;left:calc(var(--en) * 100%);top:calc(var(--alto-hilo) * var(--yn));width:min(300px,26vw);transform:translateX(-50%);text-align:center}
-.hilo-pasos li:nth-child(1){--yn:.4}
-.hilo-pasos li:nth-child(2){--yn:.767}
-.hilo-pasos li:nth-child(3){--yn:.367}
-.anillo{display:block;width:104px;margin:-11px auto 22px;opacity:var(--p);transform:perspective(600px) rotateY(calc((1 - var(--p)) * 80deg)) translateY(calc((1 - var(--p)) * -14px));transform-origin:50% 0;will-change:transform}
-.anillo.grande{width:146px;margin-top:-5px}
-.anillo.par{width:150px;margin-top:-10px}
-.anillo svg{display:block;width:100%;height:auto}
-.hilo-pasos h3{font-family:var(--subtitulo);letter-spacing:0;font-size:clamp(21px,2vw,26px);margin-bottom:10px;opacity:var(--p)}
-.hilo-pasos p{font-size:15.5px;line-height:1.55;margin:0;color:var(--gris);opacity:var(--p)}
+/* ---------- Anillos: la foto queda fija y cambia con cada paso al bajar ---------- */
+.anillos{max-width:var(--ancho);margin:0 auto;padding:var(--aire) var(--borde) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:start}
+.anillos h2{font-size:clamp(38px,5vw,74px);max-width:11ch;margin-bottom:clamp(40px,9vh,110px)}
+.anillos-pasos{max-width:none}
+.anillos-pasos li{border-top:1px solid var(--linea);padding:28px 0 clamp(90px,24vh,240px);opacity:.38;transition:opacity .5s var(--suave)}
+.anillos-pasos li:last-child{padding-bottom:clamp(60px,14vh,140px)}
+.anillos-pasos li.activo{opacity:1}
+.anillos-pasos h3{font-family:var(--subtitulo);letter-spacing:0;font-size:clamp(26px,2.6vw,38px);margin-bottom:14px}
+.anillos-pasos p{font-size:17px;line-height:1.6;margin:0;color:var(--gris);max-width:34ch}
+.anillo-paso{display:none}
+.anillos-escena{position:sticky;top:max(96px,calc(50vh - min(23vw,300px)));aspect-ratio:1;width:100%;max-width:600px;justify-self:center;background:var(--arena)}
+.anillos-escena img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.1);opacity:0;transform:scale(.94) rotate(-5deg);transition:opacity .6s var(--suave),transform .9s var(--suave)}
+.anillos-escena img.activa{opacity:1;transform:none}
 @media (max-width:900px){
-  .hilo-lienzo{height:auto;padding:36px var(--borde) 0}
-  .hilo-linea{display:none}
-  .hilo-pasos{position:relative;border-left:1px solid var(--rosa);margin-left:42px}
-  .hilo-pasos li{position:relative;left:auto;top:auto;width:auto;transform:none;text-align:left;padding:0 0 44px 64px;min-height:96px}
-  .hilo-pasos li:last-child{padding-bottom:8px}
-  .anillo,.anillo.grande,.anillo.par{position:absolute;left:-43px;top:-6px;width:84px;margin:0;transform-origin:50% 50%}
-  .anillo.par{width:104px;left:-53px}
+  .anillos{display:block}
+  .anillos h2{margin-bottom:36px}
+  .anillos-escena{display:none}
+  .anillos-pasos li{opacity:1;padding:8px 0 40px;display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:20px;align-items:start}
+  .anillos-pasos li:last-child{padding-bottom:8px}
+  .anillo-paso{display:block;width:112px;height:auto;mix-blend-mode:multiply;grid-row:1/span 2;margin-top:6px}
+  .anillos-pasos h3{margin-top:22px}
+  .anillos-pasos p{grid-column:2}
 }
+@media (prefers-reduced-motion:reduce){.anillos-escena img,.anillos-pasos li{transition:none}.anillos-escena img{transform:none}}
 
 .parejas{padding-top:var(--aire)}
 .parejas .seccion-cabeza{max-width:var(--ancho);margin-inline:auto;padding:0 var(--borde)}
