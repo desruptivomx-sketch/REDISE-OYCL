@@ -61,7 +61,7 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Tarjeta de blog | Listados, portada, relacionados | Foto, categoría, título, resumen y fecha |
 | Prosa | Blog | Estilos del contenido que llega de WordPress |
 | Invitación | Blog | Cierre con la acción de contacto |
-| Franja de cierre | Portada | Acción de contacto |
+| Cierre | Portada | Foto sin oscurecer y, montado sobre su borde inferior izquierdo, un panel arena con la acción de contacto |
 | Pie | Todas | Dirección, teléfono, secciones y redes |
 
 Una sola acción principal por pantalla: empezar a planear.
@@ -101,3 +101,5 @@ Se comprueba a 390 px y a 1440 px. El menú se pliega por debajo de 760 px.
 | 2026-12-08 | En móvil el titular va debajo de la foto, no encima | El texto tapaba a la pareja y el sobretítulo no se leía |
 | 2026-12-08 | Cabecera y pie alineados al mismo margen que el contenido | Había dos bordes izquierdos distintos en escritorio |
 | 2026-12-09 | Sección de hilo con anillos, a partir de una referencia de Behance con perlas | Dar a la portada un momento propio de boda sin salir de la paleta |
+| 2026-12-09 | Sobretítulo solo en la foto principal; se quitó del resto de secciones | Repetido en cada bloque se leía como plantilla |
+| 2026-12-09 | Cierre con panel montado sobre la foto, no texto centrado sobre foto oscurecida | Era el patrón más reconocible de plantilla |
