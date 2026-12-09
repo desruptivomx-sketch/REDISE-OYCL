@@ -356,7 +356,7 @@ def main():
         f = next((foto(p, 1024) for p in por_cat.get(c["id"], []) if foto(p, 1024)), None)
         return f' data-foto="{html.escape(f[0])}"' if f else ""
     filas = "".join(f'<li><a href="{url_cat(c)}"{foto_cat(c)}><span class="nombre">{html.escape(html.unescape(c["name"]))}</span><span class="cuenta">{c["count"]} {"story" if c["count"] == 1 else "stories"}</span></a></li>' for c in haciendas)
-    recientes = [p for p in posts if p["lang"] == "en" and foto(p, 640) and len(p["titulo"]) >= 20][:4]   # títulos cortos: entradas de trabajo
+    recientes = [p for p in posts if p["lang"] == "en" and foto(p, 640) and len(p["titulo"]) >= 20][:5]   # títulos cortos: entradas de trabajo
     portada = llenar(plantilla("portada.html"), **comun, haciendas=filas, total_blogs=len(posts),
                      destacado=tarjeta(recientes[0], 1024), recientes="".join(tarjeta(p, 480) for p in recientes[1:]))
     escribir("index.html", portada, "Wedding Planners in Yucatán, Mexico · YUC’ATÅLOVE",

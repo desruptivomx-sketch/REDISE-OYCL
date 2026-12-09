@@ -12,7 +12,7 @@
   --rotulo:"Behavior","Gotham Rounded",system-ui,sans-serif;      /* rótulos: solo mayúsculas, textos cortos */
   --subtitulo:"Browie","The Seasons",Georgia,serif;            /* títulos pequeños y entradillas */
   --borde:clamp(20px,5vw,72px);           /* margen lateral de página */
-  --aire:clamp(72px,11vw,160px);          /* separación entre secciones */
+  --aire:clamp(56px,7.5vw,108px);          /* separación entre secciones */
   --ancho:1320px;
   --canal:max(var(--borde),calc((100% - var(--ancho)) / 2 + var(--borde)));   /* alinea cabecera y pie con el contenido */
   --suave:cubic-bezier(.22,.61,.36,1);
@@ -99,7 +99,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .foto-a{width:82%;margin-left:auto;aspect-ratio:4/5;object-fit:cover}
 .foto-b{position:absolute;left:0;bottom:0;width:52%;aspect-ratio:4/3;object-fit:cover;border:10px solid var(--arena);border-left:0;border-bottom:0}
 
-.haciendas-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start;margin-bottom:44px}
+.haciendas-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:stretch;margin-bottom:36px}
 .indice{border-top:1px solid var(--linea)}
 .indice li{border-bottom:1px solid var(--linea)}
 .indice a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:16px;padding:18px 0;text-decoration:none;transition:padding .35s var(--suave),color .25s}
@@ -107,15 +107,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .indice .cuenta{font-family:var(--rotulo);font-size:12px;letter-spacing:.14em;color:var(--chocolate);white-space:nowrap}
 .indice a:hover{padding-left:12px}
 .indice a:hover .nombre,.indice a.activa .nombre{color:var(--terracota)}
-.haciendas-foto{margin:0;position:sticky;top:110px}
-.haciendas-foto img{width:100%;aspect-ratio:5/4;object-fit:cover;background:var(--linea);transition:opacity .3s var(--suave)}
+.haciendas-foto{margin:0;display:flex;flex-direction:column}
+.haciendas-foto img{width:100%;flex:1;min-height:0;height:0;object-fit:cover;background:var(--linea);transition:opacity .3s var(--suave)}
 .haciendas-foto img.cambia{opacity:0}
 figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margin-top:14px;letter-spacing:.14em}
 
 /* ---------- Hilo con anillos: se dibuja al bajar y cada anillo gira al llegar a su lugar ---------- */
 .hilo{padding-top:var(--aire);--avance:1;overflow:hidden}
 .hilo .seccion-cabeza{max-width:var(--ancho);margin-inline:auto;padding:0 var(--borde);margin-bottom:0}
-.hilo-lienzo{position:relative;height:clamp(540px,42vw,590px);--alto-hilo:300px}
+.hilo-lienzo{position:relative;height:480px;--alto-hilo:215px}
 /* El hilo se descubre de izquierda a derecha con un recorte: no depende de la longitud del trazo */
 .hilo-linea{position:absolute;left:0;top:0;width:100%;height:var(--alto-hilo);overflow:visible;clip-path:inset(-20px calc((1 - var(--avance)) * 100%) -20px 0)}
 .hilo-linea path{fill:none;stroke:var(--rosa);stroke-width:1.5;vector-effect:non-scaling-stroke;}
@@ -148,7 +148,7 @@ figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margi
 .tira li:nth-child(even){margin-top:clamp(24px,4vw,64px)}
 .tira img{width:100%;aspect-ratio:4/5;object-fit:cover}
 
-.reconocimientos{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px)}
+.reconocimientos{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:24px clamp(32px,6vw,96px)}
 .reconocimientos .sobre{margin:0;padding-top:22px}
 .reconocimientos ul{border-top:1px solid var(--linea)}
 .reconocimientos li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--linea)}
@@ -271,7 +271,8 @@ figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margi
   .presentacion,.haciendas-cuerpo,.diario-cuerpo,.reconocimientos,.entrada-cabeza{grid-template-columns:1fr}
   .entrada-ficha{grid-column:1;grid-row:auto}
   .presentacion-fotos{order:-1;max-width:520px}
-  .haciendas-foto{position:static;order:-1}
+  .haciendas-foto{order:-1}
+  .haciendas-foto img{flex:none;height:auto;aspect-ratio:5/4}
   .reconocimientos .sobre{padding-top:0}
   .rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pie-columnas{grid-template-columns:1fr 1fr}
@@ -304,4 +305,10 @@ figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margi
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js [data-aparece]{opacity:1;transform:none}
+}
+
+/* El panel de cierre queda dentro de la foto para no dejar una franja vacía a su lado */
+@media (min-width:901px){
+  .cierre img{display:block;height:min(88svh,800px)}
+  .cierre-texto{position:absolute;bottom:0;margin-top:0;padding-bottom:clamp(36px,4vw,56px)}
 }
