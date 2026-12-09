@@ -116,8 +116,9 @@ figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margi
 .hilo{padding-top:var(--aire);--avance:1;overflow:hidden}
 .hilo .seccion-cabeza{max-width:var(--ancho);margin-inline:auto;padding:0 var(--borde);margin-bottom:0}
 .hilo-lienzo{position:relative;height:clamp(540px,42vw,590px);--alto-hilo:300px}
-.hilo-linea{position:absolute;left:0;top:0;width:100%;height:var(--alto-hilo);overflow:visible}
-.hilo-linea path{fill:none;stroke:var(--rosa);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1 3;stroke-dashoffset:calc(1 - var(--avance))}
+/* El hilo se descubre de izquierda a derecha con un recorte: no depende de la longitud del trazo */
+.hilo-linea{position:absolute;left:0;top:0;width:100%;height:var(--alto-hilo);overflow:visible;clip-path:inset(-20px calc((1 - var(--avance)) * 100%) -20px 0)}
+.hilo-linea path{fill:none;stroke:var(--rosa);stroke-width:1.5;vector-effect:non-scaling-stroke;}
 .hilo-pasos{position:absolute;inset:0;max-width:none}
 .hilo-pasos li{--p:clamp(0,calc((var(--avance) - var(--en) + .12) * 7),1);position:absolute;left:calc(var(--en) * 100%);top:calc(var(--alto-hilo) * var(--yn));width:min(300px,26vw);transform:translateX(-50%);text-align:center}
 .hilo-pasos li:nth-child(1){--yn:.4}
