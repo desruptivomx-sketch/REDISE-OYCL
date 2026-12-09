@@ -111,22 +111,26 @@
       var viaje = ancho.matches ? Math.max(0, tira.scrollWidth - innerWidth + 40) : 0;
       parejas.style.setProperty("--viaje", viaje + "px");
     };
-    var pendiente = false;
+    // El valor mostrado persigue al real con inercia: el movimiento se siente más lento y pesado.
+    var corriendo = false;
     var pintar = function () {
-      pendiente = false;
-      var vh = innerHeight;
+      var vh = innerHeight, seguir = false;
       recorridos.forEach(function (el) {
         var r = el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
-        var p = el.getAttribute("data-recorrido") === "fijo" ? -r.top / Math.max(1, r.height - vh) : (vh - r.top) / vh;
-        el.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
+        var meta = el.getAttribute("data-recorrido") === "fijo" ? -r.top / Math.max(1, r.height - vh) : (vh - r.top) / vh;
+        meta = Math.min(1, Math.max(0, meta));
+        var ahora = el._p == null ? meta : el._p + (meta - el._p) * 0.14;
+        if (Math.abs(meta - ahora) < 0.0008) ahora = meta; else seguir = true;
+        if (ahora !== el._p) { el._p = ahora; el.style.setProperty("--p", ahora.toFixed(4)); }
       });
+      corriendo = seguir;
+      if (seguir) requestAnimationFrame(pintar);
     };
-    var pedir = function () { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } };
+    var pedir = function () { if (!corriendo) { corriendo = true; requestAnimationFrame(pintar); } };
     medir(); pintar();
     addEventListener("scroll", pedir, { passive: true });
     addEventListener("resize", function () { medir(); pedir(); });
-    addEventListener("load", function () { medir(); pintar(); });
+    addEventListener("load", function () { medir(); pedir(); });
   }
 
   var piezas = document.querySelectorAll("[data-aparece]");

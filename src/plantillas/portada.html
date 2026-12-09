@@ -1,10 +1,7 @@
 <section class="entrada" data-recorrido="fijo">
 <div class="entrada-escena">
 <div class="hero">
-  <picture>
-    <source media="(max-width: 700px)" srcset="{{ base }}recursos/fotos/portada-800.webp">
-    <img src="{{ base }}recursos/fotos/portada-1400.webp" srcset="{{ base }}recursos/fotos/portada-1400.webp 1400w, {{ base }}recursos/fotos/portada-2200.webp 2200w" sizes="100vw" alt="A couple walks hand in hand across the lawn of a nineteenth-century hacienda in Yucatán" width="2200" height="1467" fetchpriority="high">
-  </picture>
+  {{ inicio_medio }}
   <div class="hero-texto">
     <p class="sobre">Destination wedding planners · Mérida, México</p>
     <h1>Your wedding in Yucatán, planned by the people who live here.</h1>
@@ -14,7 +11,25 @@
     </div>
   </div>
 </div>
-<p class="entrada-pie" aria-hidden="true">This is how a wedding in Yucatán unfolds.</p>
+<div class="entrada-adornos" aria-hidden="true">
+  <svg class="entrada-trazos ancho" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <path class="trazo arco" pathLength="1" d="M 461 752 L 461 351 A 259 257 0 0 1 979 351 L 979 752"/>
+    <path class="trazo hilo-t" pathLength="1" d="M -20 150 C 120 140, 240 180, 288 234 S 190 440, 245 522 S 420 880, 700 850 S 1010 700, 1010 520 S 1090 300, 1152 270 S 1320 140, 1460 120"/>
+    <path class="trazo flor-t" pathLength="1" d="M 420 820 C 350 815, 310 770, 325 720 C 338 680, 392 686, 386 722 C 382 748, 348 744, 352 724"/>
+    <path class="trazo flor-t" pathLength="1" d="M 640 860 C 720 870, 790 840, 800 790 C 808 752, 770 742, 760 770 C 754 790, 780 800, 790 784"/>
+  </svg>
+  <svg class="entrada-trazos estrecho" viewBox="0 0 390 844" preserveAspectRatio="none">
+    <path class="trazo arco" pathLength="1" d="M 62 599 L 62 244 A 133 134 0 0 1 328 244 L 328 599"/>
+    <path class="trazo hilo-t" pathLength="1" d="M -10 80 C 20 90, 40 100, 47 110 S 10 460, 40 600 S 140 760, 240 730 S 340 620, 331 473 S 330 340, 339 304 S 370 240, 400 220"/>
+    <path class="trazo flor-t" pathLength="1" d="M 70 730 C 36 728, 14 702, 22 676 C 30 654, 54 660, 50 678 C 47 690, 32 688, 34 679"/>
+    <path class="trazo flor-t" pathLength="1" d="M 190 740 C 224 742, 246 718, 238 692 C 230 670, 206 676, 210 694 C 213 706, 228 704, 226 695"/>
+  </svg>
+  <img class="entrada-anillo uno" src="{{ base }}recursos/fotos/anillo-frente-360.webp" srcset="{{ base }}recursos/fotos/anillo-frente-360.webp 1x, {{ base }}recursos/fotos/anillo-frente-720.webp 2x" alt="">
+  <img class="entrada-anillo dos" src="{{ base }}recursos/fotos/anillo-argollas-360.webp" srcset="{{ base }}recursos/fotos/anillo-argollas-360.webp 1x, {{ base }}recursos/fotos/anillo-argollas-720.webp 2x" alt="">
+  <img class="entrada-anillo tres" src="{{ base }}recursos/fotos/anillo-compromiso-360.webp" srcset="{{ base }}recursos/fotos/anillo-compromiso-360.webp 1x, {{ base }}recursos/fotos/anillo-compromiso-720.webp 2x" alt="">
+  <img class="entrada-ramo" src="{{ base }}recursos/fotos/ramo-flores-420.webp" srcset="{{ base }}recursos/fotos/ramo-flores-420.webp 420w, {{ base }}recursos/fotos/ramo-flores-840.webp 840w" sizes="(min-width: 901px) 34vw, 66vw" alt="">
+</div>
+<p class="entrada-frase">This is how a wedding in Yucatán unfolds.</p>
 </div>
 </section>
 

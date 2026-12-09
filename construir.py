@@ -373,7 +373,16 @@ def main():
         return f' data-foto="{html.escape(f[0])}"' if f else ""
     filas = "".join(f'<li><a href="{url_cat(c)}"{foto_cat(c)}><span class="nombre">{html.escape(html.unescape(c["name"]))}</span><span class="cuenta">{c["count"]} {"story" if c["count"] == 1 else "stories"}</span></a></li>' for c in haciendas)
     recientes = [p for p in posts if p["lang"] == "en" and foto(p, 640) and len(p["titulo"]) >= 20][:5]   # títulos cortos: entradas de trabajo
-    portada = llenar(plantilla("portada.html"), **comun, haciendas=filas, total_blogs=len(posts),
+    # Video de inicio opcional: si existe src/recursos/video/inicio.mp4 sustituye a la foto (la foto queda como póster).
+    b = comun["base"]
+    foto_inicio = (f'<picture><source media="(max-width: 700px)" srcset="{b}recursos/fotos/portada-800.webp">'
+                   f'<img src="{b}recursos/fotos/portada-1400.webp" srcset="{b}recursos/fotos/portada-1400.webp 1400w, {b}recursos/fotos/portada-2200.webp 2200w" sizes="100vw" '
+                   'alt="A couple walks hand in hand across the lawn of a nineteenth-century hacienda in Yucatán" width="2200" height="1467" fetchpriority="high"></picture>')
+    if (SRC / "recursos/video/inicio.mp4").exists():
+        movil = f'<source media="(max-width: 700px)" src="{b}recursos/video/inicio-movil.mp4" type="video/mp4">' if (SRC / "recursos/video/inicio-movil.mp4").exists() else ""
+        foto_inicio = (f'<picture><video class="inicio-video" autoplay muted loop playsinline preload="auto" poster="{b}recursos/fotos/portada-1400.webp" aria-label="A wedding in Yucatán">'
+                       f'{movil}<source src="{b}recursos/video/inicio.mp4" type="video/mp4"></video></picture>')
+    portada = llenar(plantilla("portada.html"), **comun, haciendas=filas, total_blogs=len(posts), inicio_medio=foto_inicio,
                      destacado=tarjeta(recientes[0], 1024), recientes="".join(tarjeta(p, 480) for p in recientes[1:]))
     escribir("index.html", portada, "Wedding Planners in Yucatán, Mexico · YUC’ATÅLOVE",
              "Destination wedding planners based in Mérida. We plan weddings in haciendas, cenotes and colonial houses across Yucatán.",
