@@ -59,7 +59,7 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Foto principal | Portada | Foto a pantalla completa con titular y acción principal. En móvil la foto va arriba y el texto debajo, sobre arena |
 | Presentación | Portada | Declaración en tipografía grande con dos fotos desplazadas |
 | Hilo con anillos | Portada | Tres compromisos del servicio sobre un hilo que se dibuja solo al entrar en pantalla (2,8 s, no depende del desplazamiento); de él cuelgan fotos reales de anillos, recortadas sin fondo y giradas, que aparecen al llegar el hilo. En móvil el hilo es vertical |
-| Relato de portada | Cada capítulo lleva `data-recorrido` ("fijo": escena fija mientras dura la sección; "entra": al entrar en pantalla) y recibe `--p` de 0 a 1 desde `sitio.js`. Las reglas que dependen de `--p` van bajo `.relato`, clase que solo se añade con JS y sin movimiento reducido. Capítulo oscuro en #241C1A |
+| Relato de portada | Portada | Cada capítulo lleva `data-recorrido` ("fijo": escena fija mientras dura la sección; "entra": al entrar en pantalla) y recibe `--p` de 0 a 1 desde `sitio.js`. Las reglas que dependen de `--p` van bajo `.relato`, clase que solo se añade con JS y sin movimiento reducido. Capítulo oscuro en #241C1A |
 | Índice de haciendas | Portada | Lista con el número de historias; cada nombre abre sus bodas y, con cursor, muestra una foto de esa hacienda |
 | Tira de parejas | Portada | Fotos de bodas reales |
 | Reconocimientos | Portada | Premios en lista tipográfica, sin insignias |
