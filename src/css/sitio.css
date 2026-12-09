@@ -108,6 +108,33 @@ ul,ol{margin:0;padding:0;list-style:none}
 .haciendas-foto img.cambia{opacity:0}
 figcaption{font-size:13px;color:var(--chocolate);margin-top:12px;letter-spacing:.02em}
 
+/* ---------- Hilo con anillos: se dibuja al bajar y cada anillo gira al llegar a su lugar ---------- */
+.hilo{padding-top:var(--aire);--avance:1;overflow:hidden}
+.hilo .seccion-cabeza{max-width:var(--ancho);margin-inline:auto;padding:0 var(--borde);margin-bottom:0}
+.hilo-lienzo{position:relative;height:clamp(540px,42vw,590px);--alto-hilo:300px}
+.hilo-linea{position:absolute;left:0;top:0;width:100%;height:var(--alto-hilo);overflow:visible}
+.hilo-linea path{fill:none;stroke:var(--rosa);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--avance))}
+.hilo-pasos{position:absolute;inset:0;max-width:none}
+.hilo-pasos li{--p:clamp(0,calc((var(--avance) - var(--en) + .12) * 7),1);position:absolute;left:calc(var(--en) * 100%);top:calc(var(--alto-hilo) * var(--yn));width:min(300px,26vw);transform:translateX(-50%);text-align:center}
+.hilo-pasos li:nth-child(1){--yn:.4}
+.hilo-pasos li:nth-child(2){--yn:.767}
+.hilo-pasos li:nth-child(3){--yn:.367}
+.anillo{display:block;width:104px;margin:-11px auto 22px;opacity:var(--p);transform:perspective(600px) rotateY(calc((1 - var(--p)) * 80deg)) translateY(calc((1 - var(--p)) * -14px));transform-origin:50% 0;will-change:transform}
+.anillo.grande{width:146px;margin-top:-5px}
+.anillo.par{width:150px;margin-top:-10px}
+.anillo svg{display:block;width:100%;height:auto}
+.hilo-pasos h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px;opacity:var(--p)}
+.hilo-pasos p{font-size:15.5px;line-height:1.55;margin:0;color:var(--gris);opacity:var(--p)}
+@media (max-width:900px){
+  .hilo-lienzo{height:auto;padding:36px var(--borde) 0}
+  .hilo-linea{display:none}
+  .hilo-pasos{position:relative;border-left:1px solid var(--rosa);margin-left:42px}
+  .hilo-pasos li{position:relative;left:auto;top:auto;width:auto;transform:none;text-align:left;padding:0 0 44px 64px;min-height:96px}
+  .hilo-pasos li:last-child{padding-bottom:8px}
+  .anillo,.anillo.grande,.anillo.par{position:absolute;left:-43px;top:-6px;width:84px;margin:0;transform-origin:50% 50%}
+  .anillo.par{width:104px;left:-53px}
+}
+
 .parejas{padding-top:var(--aire)}
 .parejas .seccion-cabeza{max-width:var(--ancho);margin-inline:auto;padding:0 var(--borde)}
 .parejas .seccion-cabeza h2{max-width:14ch}

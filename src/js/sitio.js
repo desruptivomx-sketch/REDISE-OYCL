@@ -66,6 +66,24 @@
     });
   }
 
+  /* Hilo con anillos: el avance (0 a 1) sigue al desplazamiento. Sin movimiento reducido. */
+  var hilo = document.querySelector("[data-hilo]");
+  if (hilo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var lienzo = hilo.querySelector(".hilo-lienzo");
+    var pendiente = false;
+    var medir = function () {
+      pendiente = false;
+      var r = lienzo.getBoundingClientRect();
+      var alto = window.innerHeight;
+      var a = (alto * 0.9 - r.top) / (alto * 0.55 + r.height * 0.35);
+      hilo.style.setProperty("--avance", Math.max(0, Math.min(1, a)).toFixed(3));
+    };
+    var pedir = function () { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
+    medir();
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+  }
+
   var piezas = document.querySelectorAll("[data-aparece]");
   if (!("IntersectionObserver" in window)) {
     piezas.forEach(function (p) { p.classList.add("visto"); });

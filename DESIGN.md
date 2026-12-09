@@ -54,6 +54,7 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Cabecera | Todas | Logotipo y menú. En la portada es transparente sobre la foto hasta bajar |
 | Foto principal | Portada | Foto a pantalla completa con titular y acción principal. En móvil la foto va arriba y el texto debajo, sobre arena |
 | Presentación | Portada | Declaración en tipografía grande con dos fotos desplazadas |
+| Hilo con anillos | Portada | Tres compromisos del servicio sobre un hilo que se dibuja al bajar; cada anillo gira al llegar. Colores de la paleta (rosa, chocolate, arena) |
 | Índice de haciendas | Portada | Lista con el número de historias; cada nombre abre sus bodas y, con cursor, muestra una foto de esa hacienda |
 | Tira de parejas | Portada | Fotos de bodas reales |
 | Reconocimientos | Portada | Premios en lista tipográfica, sin insignias |
@@ -99,3 +100,4 @@ Se comprueba a 390 px y a 1440 px. El menú se pliega por debajo de 760 px.
 | 2026-12-08 | Índice de haciendas sin numeración y con foto que cambia al señalar | Los números decoraban; la foto de cada hacienda sí informa |
 | 2026-12-08 | En móvil el titular va debajo de la foto, no encima | El texto tapaba a la pareja y el sobretítulo no se leía |
 | 2026-12-08 | Cabecera y pie alineados al mismo margen que el contenido | Había dos bordes izquierdos distintos en escritorio |
+| 2026-12-09 | Sección de hilo con anillos, a partir de una referencia de Behance con perlas | Dar a la portada un momento propio de boda sin salir de la paleta |
