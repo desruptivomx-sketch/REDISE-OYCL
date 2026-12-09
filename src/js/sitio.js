@@ -75,7 +75,9 @@
       pendiente = false;
       var r = lienzo.getBoundingClientRect();
       var alto = window.innerHeight;
-      var a = (alto * 0.9 - r.top) / (alto * 0.55 + r.height * 0.35);
+      // Empieza cuando el hilo asoma por abajo y termina cuando la sección ya se ve entera
+      var fin = Math.max(alto * 0.12, Math.min(alto * 0.42, alto - r.height - 20));
+      var a = (alto * 0.98 - r.top) / (alto * 0.98 - fin);
       hilo.style.setProperty("--avance", Math.max(0, Math.min(1, a)).toFixed(3));
     };
     var pedir = function () { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
