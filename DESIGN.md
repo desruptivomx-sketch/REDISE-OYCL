@@ -59,6 +59,7 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Foto principal | Portada | Foto a pantalla completa con titular y acción principal. En móvil la foto va arriba y el texto debajo, sobre arena |
 | Presentación | Portada | Declaración en tipografía grande con dos fotos desplazadas |
 | Hilo con anillos | Portada | Tres compromisos del servicio sobre un hilo que se dibuja solo al entrar en pantalla (2,8 s, no depende del desplazamiento); de él cuelgan fotos reales de anillos, recortadas sin fondo y giradas, que aparecen al llegar el hilo. En móvil el hilo es vertical |
+| Relato de portada | Cada capítulo lleva `data-recorrido` ("fijo": escena fija mientras dura la sección; "entra": al entrar en pantalla) y recibe `--p` de 0 a 1 desde `sitio.js`. Las reglas que dependen de `--p` van bajo `.relato`, clase que solo se añade con JS y sin movimiento reducido. Capítulo oscuro en #241C1A |
 | Índice de haciendas | Portada | Lista con el número de historias; cada nombre abre sus bodas y, con cursor, muestra una foto de esa hacienda |
 | Tira de parejas | Portada | Fotos de bodas reales |
 | Reconocimientos | Portada | Premios en lista tipográfica, sin insignias |
@@ -113,3 +114,4 @@ Se comprueba a 390 px y a 1440 px. El menú se pliega por debajo de 760 px.
 | 2026-12-09 | El hilo conserva su forma y los anillos dibujados pasan a ser fotos reales recortadas | El hilo gustó; los dibujos no. Se probó una versión con foto fija y se descartó |
 | 2026-12-10 | Menos aire entre secciones y sin zonas vacías: la foto de haciendas ocupa el alto de la lista, el diario lleva cuatro notas a la derecha, el panel de cierre queda dentro de la foto | Había franjas en blanco sin contenido junto a columnas más cortas |
 | 2026-12-10 | Las fotos seguidas de un blog forman galería en filas, no una columna | Apiladas dejaban márgenes vacíos a ambos lados y páginas de más de 20 000 px |
+| 2026-12-10 | Portada como relato que avanza con el scroll: la foto de entrada se recoge en un marco, el prólogo se ilumina palabra a palabra, “One day in Yucatán” fija la pantalla en oscuro y pasa cuatro momentos del día, las parejas avanzan de lado y la foto de cierre se abre a pantalla completa | Se pidió una página inmersiva que cuente una historia y se vea lujosa. Sin JS o con movimiento reducido todo queda estático y legible |

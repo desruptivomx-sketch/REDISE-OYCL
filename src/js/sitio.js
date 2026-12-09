@@ -91,6 +91,44 @@
     }
   }
 
+  // Relato de la portada: cada capítulo recibe --p (0 a 1) según el avance del scroll.
+  var recorridos = [].slice.call(document.querySelectorAll("[data-recorrido]"));
+  if (recorridos.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("relato");
+    document.querySelectorAll("[data-palabras]").forEach(function (el) {
+      var texto = el.textContent.trim(), palabras = texto.split(/\s+/);
+      el.setAttribute("aria-label", texto);
+      el.innerHTML = palabras.map(function (w, i) {
+        return '<span aria-hidden="true" style="--i:' + i + '">' + w + "</span>";
+      }).join(" ");
+      el.style.setProperty("--n", palabras.length);
+    });
+    var parejas = document.querySelector("[data-parejas]");
+    var tira = parejas && parejas.querySelector(".tira");
+    var ancho = matchMedia("(min-width: 901px)");
+    var medir = function () {
+      if (!tira) return;
+      var viaje = ancho.matches ? Math.max(0, tira.scrollWidth - innerWidth + 40) : 0;
+      parejas.style.setProperty("--viaje", viaje + "px");
+    };
+    var pendiente = false;
+    var pintar = function () {
+      pendiente = false;
+      var vh = innerHeight;
+      recorridos.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) return;
+        var p = el.getAttribute("data-recorrido") === "fijo" ? -r.top / Math.max(1, r.height - vh) : (vh - r.top) / vh;
+        el.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
+      });
+    };
+    var pedir = function () { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } };
+    medir(); pintar();
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", function () { medir(); pedir(); });
+    addEventListener("load", function () { medir(); pintar(); });
+  }
+
   var piezas = document.querySelectorAll("[data-aparece]");
   if (!("IntersectionObserver" in window)) {
     piezas.forEach(function (p) { p.classList.add("visto"); });

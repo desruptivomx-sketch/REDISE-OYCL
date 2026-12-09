@@ -1,4 +1,6 @@
-<section class="hero">
+<section class="entrada" data-recorrido="fijo">
+<div class="entrada-escena">
+<div class="hero">
   <picture>
     <source media="(max-width: 700px)" srcset="{{ base }}recursos/fotos/portada-800.webp">
     <img src="{{ base }}recursos/fotos/portada-1400.webp" srcset="{{ base }}recursos/fotos/portada-1400.webp 1400w, {{ base }}recursos/fotos/portada-2200.webp 2200w" sizes="100vw" alt="A couple walks hand in hand across the lawn of a nineteenth-century hacienda in Yucatán" width="2200" height="1467" fetchpriority="high">
@@ -11,17 +13,22 @@
       <a class="enlace-flecha" href="{{ base }}journal/">See real weddings</a>
     </div>
   </div>
+</div>
+<p class="entrada-pie" aria-hidden="true">This is how a wedding in Yucatán unfolds.</p>
+</div>
 </section>
 
-<section class="seccion presentacion">
-  <div class="presentacion-texto" data-aparece>
-    <p class="declaracion">We are a team of planners based in Mérida. For fifteen years we have helped couples marry in haciendas, cenotes and colonial houses across Yucatán.</p>
-    <p>We stay with you through every step: the venue, the legal or symbolic ceremony, the people who cook, play and photograph, and the days your guests spend here. You enjoy the planning; we carry the details.</p>
-    <a class="enlace-flecha" href="{{ equipo }}">Meet the team</a>
-  </div>
-  <div class="presentacion-fotos">
-    <img class="foto-a" src="{{ base }}recursos/fotos/pareja-luces-640.webp" srcset="{{ base }}recursos/fotos/pareja-luces-640.webp 640w, {{ base }}recursos/fotos/pareja-luces-1080.webp 1080w" sizes="(min-width: 900px) 34vw, 78vw" alt="A bride and groom laugh together at a long table under string lights" width="1080" height="1080" loading="lazy">
-    <img class="foto-b" src="{{ base }}recursos/fotos/ramo-640.webp" srcset="{{ base }}recursos/fotos/ramo-640.webp 640w, {{ base }}recursos/fotos/ramo-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 52vw" alt="A bouquet of orchids, tulips and roses held between the couple" width="1200" height="801" loading="lazy">
+<section class="prologo" data-recorrido="fijo" aria-labelledby="prologo-titulo">
+  <div class="prologo-escena">
+    <img class="prologo-foto uno" src="{{ base }}recursos/fotos/pareja-luces-640.webp" srcset="{{ base }}recursos/fotos/pareja-luces-640.webp 640w, {{ base }}recursos/fotos/pareja-luces-1080.webp 1080w" sizes="(min-width: 900px) 34vw, 78vw" alt="A bride and groom laugh together at a long table under string lights" width="1080" height="1080" loading="lazy">
+    <img class="prologo-foto dos" src="{{ base }}recursos/fotos/ramo-640.webp" srcset="{{ base }}recursos/fotos/ramo-640.webp 640w, {{ base }}recursos/fotos/ramo-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 52vw" alt="A bouquet of orchids, tulips and roses held between the couple" width="1200" height="801" loading="lazy">
+    <div class="prologo-texto">
+      <h2 id="prologo-titulo" class="prologo-frase" data-palabras>We are a team of planners based in Mérida. For fifteen years we have helped couples marry in haciendas, cenotes and colonial houses across Yucatán.</h2>
+      <div class="prologo-pie">
+        <p>We stay with you through every step: the venue, the legal or symbolic ceremony, the people who cook, play and photograph, and the days your guests spend here.</p>
+        <a class="enlace-flecha" href="{{ equipo }}">Meet the team</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -53,6 +60,45 @@
   </div>
 </section>
 
+<section class="dia" data-recorrido="fijo" data-dia aria-labelledby="dia-titulo">
+  <div class="dia-escenario">
+    <h2 id="dia-titulo" class="dia-titulo">One day in Yucatán</h2>
+    <figure class="dia-escena" style="--k:0">
+      <img src="{{ base }}recursos/fotos/camino-1000.webp" srcset="{{ base }}recursos/fotos/camino-1000.webp 1000w, {{ base }}recursos/fotos/camino-1920.webp 1920w" sizes="100vw" alt="A couple walks down a garden path between tropical plants toward the hacienda" loading="lazy">
+      <figcaption>
+        <p class="sobre">Arrival</p>
+        <h3>The road in is lined with palms.</h3>
+        <p>Everything is set and waiting before the first guest walks through the gate.</p>
+      </figcaption>
+    </figure>
+    <figure class="dia-escena" style="--k:1">
+      <img src="{{ base }}recursos/fotos/escalera-800.webp" srcset="{{ base }}recursos/fotos/escalera-800.webp 800w, {{ base }}recursos/fotos/escalera-1400.webp 1400w" sizes="100vw" alt="A bride and groom hold each other at the foot of a yellow staircase" loading="lazy">
+      <figcaption>
+        <p class="sobre">Before the vows</p>
+        <h3>A quiet minute for the two of you.</h3>
+        <p>We keep the schedule, so neither of you has to look at a clock.</p>
+      </figcaption>
+    </figure>
+    <figure class="dia-escena" style="--k:2">
+      <img src="{{ base }}recursos/fotos/ceremonia-1000.webp" srcset="{{ base }}recursos/fotos/ceremonia-1000.webp 1000w, {{ base }}recursos/fotos/ceremonia-1800.webp 1800w" sizes="100vw" alt="Guests seated on a lawn watch a ceremony in front of a stone arch" loading="lazy">
+      <figcaption>
+        <p class="sobre">The ceremony</p>
+        <h3>Under the arch, in front of everyone you love.</h3>
+        <p>Legal or symbolic, in English, Spanish or both.</p>
+      </figcaption>
+    </figure>
+    <figure class="dia-escena" style="--k:3">
+      <img src="{{ base }}recursos/fotos/pareja-luces-640.webp" srcset="{{ base }}recursos/fotos/pareja-luces-640.webp 640w, {{ base }}recursos/fotos/pareja-luces-1080.webp 1080w" sizes="100vw" alt="A bride and groom laugh at a long dinner table under string lights" loading="lazy">
+      <figcaption>
+        <p class="sobre">After dark</p>
+        <h3>Then the lights come on.</h3>
+        <p>Dinner under the stars, music, and a night that ends when you decide it does.</p>
+      </figcaption>
+    </figure>
+    <div class="dia-progreso" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
 <section class="seccion haciendas" id="haciendas">
   <header class="seccion-cabeza" data-aparece>
     <h2>Haciendas we know stone by stone.</h2>
@@ -68,7 +114,8 @@
   <a class="enlace-flecha" href="{{ base }}c/hacienda-wedding-venue/">See all venues</a>
 </section>
 
-<section class="parejas" aria-labelledby="parejas-titulo">
+<section class="parejas" data-recorrido="fijo" data-parejas aria-labelledby="parejas-titulo">
+  <div class="parejas-escenario">
   <header class="seccion-cabeza" data-aparece>
     <h2 id="parejas-titulo">Every couple, their own celebration.</h2>
   </header>
@@ -79,6 +126,7 @@
     <li><img src="{{ base }}recursos/fotos/pareja-4-480.webp" srcset="{{ base }}recursos/fotos/pareja-4-480.webp 480w, {{ base }}recursos/fotos/pareja-4-800.webp 800w" sizes="(min-width: 900px) 24vw, 62vw" alt="Two grooms hold hands and touch foreheads" width="800" height="800" loading="lazy"></li>
     <li><img src="{{ base }}recursos/fotos/pareja-5-480.webp" srcset="{{ base }}recursos/fotos/pareja-5-480.webp 480w, {{ base }}recursos/fotos/pareja-5-800.webp 800w" sizes="(min-width: 900px) 24vw, 62vw" alt="A groom lifts his bride in front of a rattan chair under a garland of marigolds" width="800" height="800" loading="lazy"></li>
   </ul>
+  </div>
 </section>
 
 <section class="seccion reconocimientos" aria-labelledby="rec-titulo">
@@ -101,11 +149,11 @@
   <a class="enlace-flecha" href="{{ base }}journal/">Read the journal</a>
 </section>
 
-<section class="cierre">
+<section class="cierre" data-recorrido="entra">
   <img src="{{ base }}recursos/fotos/pareja-muro-1000.webp" srcset="{{ base }}recursos/fotos/pareja-muro-1000.webp 1000w, {{ base }}recursos/fotos/pareja-muro-1800.webp 1800w" sizes="100vw" alt="" loading="lazy">
   <div class="cierre-texto">
-    <h2>Tell us about the wedding you have in mind.</h2>
-    <p>A date, a guest count or just a feeling is enough to begin.</p>
+    <h2>The rest of the story is yours.</h2>
+    <p>Tell us a date, a guest count or just a feeling. That is enough to begin.</p>
     <a class="boton" href="{{ contacto }}">Start planning with us</a>
   </div>
 </section>
