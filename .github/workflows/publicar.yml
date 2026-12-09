@@ -35,5 +35,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _sitio
+      # El paquete tarda unos segundos en quedar disponible tras subirlo
+      - name: Esperar a que el paquete esté disponible
+        run: sleep 20
       - id: despliegue
         uses: actions/deploy-pages@v4
