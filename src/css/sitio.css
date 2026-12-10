@@ -371,24 +371,27 @@ figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margi
 .relato .prologo-foto.uno{transform:translateY(calc((.5 - var(--p,0)) * 24svh))}
 .relato .prologo-foto.dos{transform:translateY(calc((.5 - var(--p,0)) * 40svh))}
 
-.dia{background:#241C1A;color:var(--arena)}
+.dia{background:var(--arena)}
 .dia-escenario{position:relative;max-width:var(--ancho);margin:0 auto;padding:var(--aire) var(--borde);display:grid;gap:clamp(48px,6vw,80px)}
-.dia-titulo{font-family:var(--subtitulo);font-size:clamp(22px,2vw,28px);color:var(--rosa);line-height:1.2}
+.dia-titulo{font-family:var(--subtitulo);font-size:clamp(22px,2vw,28px);color:var(--chocolate);line-height:1.2}
 .dia-escena{margin:0;display:grid;gap:24px}
 .dia-escena img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.dia-escena .sobre{color:var(--rosa);margin-bottom:14px}
-.dia-escena h3{font-size:clamp(30px,3.4vw,52px);color:var(--arena);margin-bottom:16px;max-width:12em}
-.dia-escena figcaption{font-family:var(--texto);font-size:17px;letter-spacing:normal;text-transform:none;color:#D8CBC5;margin:0;padding:0}
+.dia-escena .sobre{color:var(--terracota);margin-bottom:14px}
+.dia-escena h3{font-size:clamp(30px,3.4vw,52px);color:var(--chocolate);margin-bottom:16px;max-width:12em}
+.dia-escena figcaption{font-family:var(--texto);font-size:17px;letter-spacing:normal;text-transform:none;color:var(--gris);margin:0;padding:0}
 .dia-escena figcaption p:last-child{max-width:38ch;margin:0}
 .dia-progreso{display:none}
-.relato .dia{height:460svh}
+.relato .dia{height:460svh;background:var(--arena)}
 .relato .dia-escenario{position:sticky;top:0;height:100svh;max-width:none;padding:0;display:block;overflow:hidden}
-.relato .dia-titulo{position:absolute;z-index:9;top:max(108px,13svh);left:var(--canal);width:calc(39% - var(--canal) - 48px)}
+.relato .dia-titulo{position:absolute;z-index:9;top:max(104px,13svh);left:var(--canal);color:var(--arena);text-shadow:0 1px 18px rgba(36,28,26,.55)}
 .relato .dia-escena{position:absolute;inset:0;z-index:var(--k);--t:calc(var(--p,0) * 3);--r:clamp(0,(var(--t) - var(--k) + .75) * 2,1);--r2:clamp(0,(var(--t) - var(--k) - .25) * 2,1);pointer-events:none}
-.relato .dia-escena img{position:absolute;top:0;right:0;width:61%;height:100%;aspect-ratio:auto;clip-path:inset(calc((1 - var(--r)) * 100%) 0 0 0);object-position:50% calc(40% + (1 - var(--r)) * 20%)}
-.relato .dia-escena figcaption{position:absolute;left:var(--canal);bottom:max(120px,19svh);width:min(420px,calc(39% - var(--canal) - 48px));opacity:calc(clamp(0,var(--r) * 2 - 1,1) * (1 - var(--r2) * 2));transform:translateY(calc((1 - var(--r)) * 36px - var(--r2) * 36px))}
-.relato .dia-progreso{display:block;position:absolute;z-index:9;left:var(--canal);bottom:max(64px,10svh);width:min(360px,calc(39% - var(--canal) - 48px));height:1px;background:rgba(195,172,169,.28)}
-.relato .dia-progreso span{display:block;height:100%;background:var(--rosa);transform-origin:left;transform:scaleX(var(--p,0))}
+.relato .dia-escena img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;clip-path:inset(calc((1 - var(--r)) * 100%) 0 0 0);transform:scale(calc(1.16 - var(--r) * .1 - var(--r2) * .06));object-position:50% 45%}
+.relato .dia-escena::after{content:"";position:absolute;inset:0;z-index:1;clip-path:inset(calc((1 - var(--r)) * 100%) 0 0 0);background:linear-gradient(0deg,rgba(36,28,26,.72) 0%,rgba(36,28,26,.28) 32%,rgba(36,28,26,0) 55%),linear-gradient(90deg,rgba(36,28,26,.4) 0%,rgba(36,28,26,0) 45%),linear-gradient(180deg,rgba(36,28,26,.35) 0%,rgba(36,28,26,0) 22%)}
+.relato .dia-escena figcaption{position:absolute;z-index:2;left:var(--canal);bottom:max(110px,16svh);width:min(560px,44vw);color:rgba(250,244,238,.86);opacity:calc(clamp(0,var(--r) * 2 - 1,1) * (1 - var(--r2) * 2));transform:translateY(calc((1 - var(--r)) * 36px - var(--r2) * 36px))}
+.relato .dia-escena h3{color:var(--arena);font-size:clamp(36px,4.6vw,72px);max-width:11em}
+.relato .dia-escena .sobre{color:var(--arena);opacity:.85}
+.relato .dia-progreso{display:block;position:absolute;z-index:9;left:var(--canal);right:var(--canal);bottom:max(56px,8svh);height:1px;background:rgba(250,244,238,.3)}
+.relato .dia-progreso span{display:block;height:100%;background:var(--arena);transform-origin:left;transform:scaleX(var(--p,0))}
 
 .relato .cierre{overflow:hidden}
 .relato .cierre img{clip-path:inset(calc((1 - var(--p,0)) * 9%) calc((1 - var(--p,0)) * 12%));transform:scale(calc(1.08 - var(--p,0) * .08))}
@@ -410,9 +413,9 @@ figcaption{font-family:var(--rotulo);font-size:12px;color:var(--chocolate);margi
   .relato .prologo-escena{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9svh}
   .relato .prologo-foto.uno{position:absolute;top:13svh;right:var(--borde);width:40%;margin:0}
   .relato .prologo-frase{font-size:clamp(24px,6.6vw,34px)}
-  .relato .dia-titulo{display:none}
-  .relato .dia-escena img{width:100%;height:60svh}
-  .relato .dia-escena figcaption{left:var(--borde);right:var(--borde);width:auto;bottom:12svh}
+  .relato .dia-titulo{top:72px;left:var(--borde);font-size:20px}
+  .relato .dia-escena img{object-position:50% 40%}
+  .relato .dia-escena figcaption{left:var(--borde);right:var(--borde);width:auto;bottom:11svh}
   .relato .dia-escena h3{font-size:clamp(28px,7.4vw,38px)}
-  .relato .dia-progreso{left:var(--borde);right:var(--borde);width:auto;bottom:6svh}
+  .relato .dia-progreso{left:var(--borde);right:var(--borde);bottom:5svh}
 }
