@@ -84,10 +84,10 @@
         };
         requestAnimationFrame(paso);
       };
-      var ojo = new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting) { ojo.disconnect(); dibujar(); }
+      var ojoHilo = new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { ojoHilo.disconnect(); dibujar(); }
       }, { rootMargin: "0px 0px -30% 0px" });
-      ojo.observe(lienzo);
+      ojoHilo.observe(lienzo);
     }
   }
 
@@ -117,7 +117,8 @@
       var vh = innerHeight, seguir = false;
       recorridos.forEach(function (el) {
         var r = el.getBoundingClientRect();
-        var meta = el.getAttribute("data-recorrido") === "fijo" ? -r.top / Math.max(1, r.height - vh) : (vh - r.top) / vh;
+        var modo = el.getAttribute("data-recorrido");
+        var meta = modo === "fijo" ? -r.top / Math.max(1, r.height - vh) : modo === "cruza" ? (vh - r.top) / (vh + r.height) : (vh - r.top) / vh;
         meta = Math.min(1, Math.max(0, meta));
         var ahora = el._p == null ? meta : el._p + (meta - el._p) * 0.14;
         if (Math.abs(meta - ahora) < 0.0008) ahora = meta; else seguir = true;
@@ -133,7 +134,31 @@
     addEventListener("load", function () { medir(); pedir(); });
   }
 
-  var piezas = document.querySelectorAll("[data-aparece]");
+  var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Titulares: cada palabra sube desde una ranura al aparecer la cabecera.
+  document.querySelectorAll(".seccion-cabeza[data-aparece] h2, .cierre-texto h2").forEach(function (h) {
+    var n = 0;
+    h.innerHTML = h.textContent.trim().split(/\s+/).map(function (w) {
+      return '<span class="palabra"><span style="--i:' + (n++) + '">' + w + "</span></span>";
+    }).join(" ");
+  });
+
+  // Fotos que se descubren de arriba abajo al entrar en pantalla.
+  document.querySelectorAll(".haciendas-foto, .diario .tarjeta-foto, .parejas .tira li").forEach(function (f) { f.classList.add("revela"); });
+
+  // Botones magnéticos: se inclinan un poco hacia el cursor.
+  if (!quieto && matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".boton").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + "px)";
+      });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+
+  var piezas = document.querySelectorAll("[data-aparece], .revela");
   if (!("IntersectionObserver" in window)) {
     piezas.forEach(function (p) { p.classList.add("visto"); });
     return;

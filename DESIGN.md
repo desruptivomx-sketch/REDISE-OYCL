@@ -61,6 +61,10 @@ El terracota se reserva para la acción y para un acento tipográfico por bloque
 | Hilo | Portada | Tres compromisos del servicio sobre un hilo que se dibuja solo al entrar en pantalla (2,8 s, no depende del desplazamiento); cada punto lleva un nudo terracota que aparece al llegar el trazo. En móvil el hilo es vertical. Los anillos viven solo en la entrada |
 | Relato de portada | Portada | Cada capítulo lleva `data-recorrido` ("fijo": escena fija mientras dura la sección; "entra": al entrar en pantalla) y recibe `--p` de 0 a 1 desde `sitio.js`. Las reglas que dependen de `--p` van bajo `.relato`, clase que solo se añade con JS y sin movimiento reducido. “One day in Yucatán”: cuatro fotos a pantalla completa que se suceden de abajo arriba, con el texto en arena sobre un degradado de la propia foto; sin panel de color |
 | Entrada con anillos y ramo | Portada | La foto (o el video) de inicio se recoge en un arco al bajar; caen tres anillos recortados, se dibujan un hilo rosa y el contorno del arco, sube un ramo recortado (`ramo-flores`) con dos trazos terracota y aparece la frase. Video opcional: si existe `src/recursos/video/inicio.mp4` (y `inicio-movil.mp4` para móvil) sustituye a la foto, que queda como póster |
+| Pasaje de haciendas | Portada | Dos filas con los nombres reales de las haciendas en The Seasons, una llena y otra hueca con contorno rosa, que se desplazan en sentidos opuestos al bajar (`data-recorrido="cruza"`). Da paso al índice de haciendas |
+| Titular por palabras | Portada | Las cabeceras con `data-aparece` y el titular del cierre suben palabra a palabra desde una ranura |
+| Foto que se descubre | Portada | La foto de haciendas, las del diario y las de parejas se abren de arriba abajo con un leve acercamiento al entrar en pantalla (clase `.revela`, la añade `sitio.js`) |
+| Grano y botones | Todo el sitio | Grano de papel muy suave sobre toda la página (5 %). En escritorio los botones se inclinan unos píxeles hacia el cursor |
 | Índice de haciendas | Portada | Lista con el número de historias; cada nombre abre sus bodas y, con cursor, muestra una foto de esa hacienda |
 | Tira de parejas | Portada | Fotos de bodas reales |
 | Reconocimientos | Portada | Premios en lista tipográfica, sin insignias |
@@ -119,3 +123,4 @@ Se comprueba a 390 px y a 1440 px. El menú se pliega por debajo de 760 px.
 | 2026-12-10 | Inicio preparado para video y secuencia de anillos, ramo y trazos al bajar; el avance del scroll se suaviza con inercia | Se pidió un video de inicio (lo hará el equipo) y que al bajar aparezcan los anillos, un ramo y trazos. El ramo es un recorte de la foto existente, sin la mano |
 | 2026-12-10 | El hilo pierde sus anillos y lleva nudos terracota | Los anillos ya aparecen en la entrada; repetidos perdían fuerza |
 | 2026-12-10 | “One day in Yucatán” pasa de panel café con foto a la derecha a fotos a pantalla completa con el texto encima | El panel liso cortaba la inmersión |
+| 2026-12-10 | Pasaje con los nombres de las haciendas, titulares por palabra, fotos que se descubren, grano y botones magnéticos | Más sensación de lujo y de recorrido sin añadir textos ni datos nuevos |

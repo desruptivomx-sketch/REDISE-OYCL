@@ -114,6 +114,11 @@
   </div>
 </section>
 
+<div class="pasaje" data-recorrido="cruza" aria-hidden="true">
+  <p class="pasaje-fila">{{ marquesina }}</p>
+  <p class="pasaje-fila hueca">{{ marquesina }}</p>
+</div>
+
 <section class="seccion haciendas" id="haciendas">
   <header class="seccion-cabeza" data-aparece>
     <h2>Haciendas we know stone by stone.</h2>
@@ -166,7 +171,7 @@
 
 <section class="cierre" data-recorrido="entra">
   <img src="{{ base }}recursos/fotos/pareja-muro-1000.webp" srcset="{{ base }}recursos/fotos/pareja-muro-1000.webp 1000w, {{ base }}recursos/fotos/pareja-muro-1800.webp 1800w" sizes="100vw" alt="" loading="lazy">
-  <div class="cierre-texto">
+  <div class="cierre-texto" data-aparece>
     <h2>The rest of the story is yours.</h2>
     <p>Tell us a date, a guest count or just a feeling. That is enough to begin.</p>
     <a class="boton" href="{{ contacto }}">Start planning with us</a>

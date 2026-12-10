@@ -382,7 +382,9 @@ def main():
         movil = f'<source media="(max-width: 700px)" src="{b}recursos/video/inicio-movil.mp4" type="video/mp4">' if (SRC / "recursos/video/inicio-movil.mp4").exists() else ""
         foto_inicio = (f'<picture><video class="inicio-video" autoplay muted loop playsinline preload="auto" poster="{b}recursos/fotos/portada-1400.webp" aria-label="A wedding in Yucatán">'
                        f'{movil}<source src="{b}recursos/video/inicio.mp4" type="video/mp4"></video></picture>')
-    portada = llenar(plantilla("portada.html"), **comun, haciendas=filas, total_blogs=len(posts), inicio_medio=foto_inicio,
+    nombres = [re.sub(r"^(Hacienda|Quinta)\s+", "", html.unescape(c["name"])).strip() for c in haciendas]
+    marquesina = "".join(f'<span>{html.escape(n)}</span><i class="pasaje-punto"></i>' for n in nombres * 2)
+    portada = llenar(plantilla("portada.html"), **comun, haciendas=filas, total_blogs=len(posts), inicio_medio=foto_inicio, marquesina=marquesina,
                      destacado=tarjeta(recientes[0], 1024), recientes="".join(tarjeta(p, 480) for p in recientes[1:]))
     escribir("index.html", portada, "Wedding Planners in Yucatán, Mexico · YUC’ATÅLOVE",
              "Destination wedding planners based in Mérida. We plan weddings in haciendas, cenotes and colonial houses across Yucatán.",
