@@ -30,7 +30,7 @@
 
   /* En la portada la cabecera es transparente hasta que se deja atrás la foto. */
   if (cabecera && cabecera.classList.contains("sobre-foto")) {
-    var fijar = function () { cabecera.classList.toggle("fija", window.scrollY > window.innerHeight * 0.55); };
+    var fijar = function () { cabecera.classList.toggle("fija", window.scrollY > (document.documentElement.classList.contains("relato") ? 40 : window.innerHeight * 0.55)); };
     fijar();
     window.addEventListener("scroll", fijar, { passive: true });
   }
@@ -74,7 +74,7 @@
     if (lienzo.getBoundingClientRect().top > window.innerHeight * 0.8) {
       hilo.style.setProperty("--avance", "0");
       var dibujar = function () {
-        var inicio = null, dura = 2800;
+        var inicio = null, dura = 1800;
         var paso = function (t) {
           if (inicio === null) inicio = t;
           var x = Math.min(1, (t - inicio) / dura);
@@ -117,11 +117,12 @@
       var vh = innerHeight, seguir = false;
       recorridos.forEach(function (el) {
         var r = el.getBoundingClientRect();
+        if ((r.bottom < -vh || r.top > vh * 2) && el._p != null && (el._p === 0 || el._p === 1)) return;
         var modo = el.getAttribute("data-recorrido");
         var meta = modo === "fijo" ? -r.top / Math.max(1, r.height - vh) : modo === "cruza" ? (vh - r.top) / (vh + r.height) : (vh - r.top) / vh;
         meta = Math.min(1, Math.max(0, meta));
-        var ahora = el._p == null ? meta : el._p + (meta - el._p) * 0.14;
-        if (Math.abs(meta - ahora) < 0.0008) ahora = meta; else seguir = true;
+        var ahora = el._p == null ? meta : el._p + (meta - el._p) * 0.26;
+        if (Math.abs(meta - ahora) < 0.001) ahora = meta; else seguir = true;
         if (ahora !== el._p) { el._p = ahora; el.style.setProperty("--p", ahora.toFixed(4)); }
       });
       corriendo = seguir;
